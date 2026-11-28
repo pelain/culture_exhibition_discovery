@@ -54,6 +54,10 @@ NOMINATIM = "https://nominatim.openstreetmap.org/search"
 
 #: 끝난 뒤 이 날수까지는 피드에 남긴다 (날짜 검색에서 "그 전에 끝난 전시"로 보인다).
 KEEP_ENDED_DAYS = 45
+#: 공공데이터포털 기간별 목록을 마지막으로 온전히 받은 사본. 응답이 안 되는 날 이것으로 대신한다.
+DATA_GO_KR_LAST = CACHE / "datagokr-period-last.json"
+#: 그 사본을 며칠까지 믿을지. 넘으면 실패로 본다.
+DATA_GO_KR_LAST_DAYS = 30
 #: 전시 기간이 이 날수 이하면 '단기 공개'로 표시한다.
 SHORT_DAYS = 31
 
@@ -108,17 +112,20 @@ class Fetcher:
         if wait > 0:
             time.sleep(wait)
         req = urllib.request.Request(url, data=body, headers={"User-Agent": UA, **(headers or {})})
+        # 공공데이터포털처럼 큰 응답을 만드는 서버는 40초를 넘기는 날이 있다 (2026-11-28 실제로 그랬다).
+        # 한 번 더, 더 길게 기다린다. 그래도 안 되면 아래에서 지난 캐시로 넘어간다.
         last_error: Exception | None = None
-        for attempt in range(3):
+        for attempt in range(4):
             try:
-                with urllib.request.urlopen(req, timeout=40) as res:
+                with urllib.request.urlopen(req, timeout=70) as res:
                     text = res.read().decode("utf-8", errors="replace")
                 self.last[host] = time.time()
                 path.write_text(text, encoding="utf-8")
                 return text
             except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
                 last_error = e
-                time.sleep(1.5 * (attempt + 1))
+                if attempt < 3:
+                    time.sleep(2 * (attempt + 1))
         # 새로 못 받으면 오래된 캐시라도 쓴다. 하루치 실패로 피드 전체가 비는 것보다 낫다.
         if path.exists():
             log(f"  ! {host} 응답 없음, 이전 캐시 사용: {last_error}")
@@ -438,26 +445,58 @@ def load_env() -> dict[str, str]:
     return env
 
 
+def _last_rows() -> tuple[str, list[dict[str, str]]] | None:
+    """[DATA_GO_KR_LAST] 에 저장해 둔 지난번 목록과 그 설명. 없거나 너무 오래됐으면 None."""
+    try:
+        saved = json.loads(DATA_GO_KR_LAST.read_text(encoding="utf-8"))
+        fetched = dt.datetime.fromisoformat(saved["fetchedAt"])
+    except (OSError, ValueError, KeyError):
+        return None
+    age = dt.datetime.now(KST) - fetched
+    if age > dt.timedelta(days=DATA_GO_KR_LAST_DAYS) or not saved.get("rows"):
+        return None
+    return f"{fetched.astimezone(KST).strftime('%Y-%m-%d %H:%M')} ({age.days}일 전)", saved["rows"]
+
+
 def datagokr_rows(f: Fetcher, key: str, today: dt.date) -> list[dict[str, str]]:
     """한국문화정보원 '한눈에보는문화정보조회서비스' (기간별) 의 모든 줄. 전시와 공연을 함께 준다 (realmName 으로 나뉜다).
     좌표(gpsX, gpsY)가 응답에 들어 있다. 전시와 전통공연이 같은 목록을 나눠 쓰므로 한 번만 받는다.
+
+    응답이 하루 안 되면([DATA_GO_KR_LAST] 에 저장해 둔 지난번 전체 목록)으로 대신한다. 조회 기간이 날마다 달라
+    요청 주소도 날마다 새것이라, 지난 캐시가 저절로 맞아떨어지지는 않는다 (2026-11-28 타임아웃이 그랬다).
     """
     rows: list[dict[str, str]] = []
     start = today - dt.timedelta(days=KEEP_ENDED_DAYS)
     end = today + dt.timedelta(days=365)
-    for page in range(1, 60):
-        q = urllib.parse.urlencode({
-            "serviceKey": key, "PageNo": page, "numOfrows": 100, "serviceTp": "A",
-            "from": start.strftime("%Y%m%d"), "to": end.strftime("%Y%m%d"),
-        })
-        root = ET.fromstring(f.get(f"{DATA_GO_KR}?{q}", ttl_hours=12).strip())
-        items = root.findall(".//item")
-        if not items:
-            code = root.findtext(".//resultCode") or root.findtext(".//returnReasonCode") or ""
-            if page == 1:
-                log(f"공공데이터포털: 응답에 항목이 없다 (resultCode={code}). 키 승인 상태를 확인할 것.")
-            break
-        rows += [{c.tag: (c.text or "").strip() for c in it} for it in items]
+    try:
+        for page in range(1, 60):
+            q = urllib.parse.urlencode({
+                "serviceKey": key, "PageNo": page, "numOfrows": 100, "serviceTp": "A",
+                "from": start.strftime("%Y%m%d"), "to": end.strftime("%Y%m%d"),
+            })
+            root = ET.fromstring(f.get(f"{DATA_GO_KR}?{q}", ttl_hours=12).strip())
+            items = root.findall(".//item")
+            if not items:
+                code = root.findtext(".//resultCode") or root.findtext(".//returnReasonCode") or ""
+                if page == 1:
+                    log(f"공공데이터포털: 응답에 항목이 없다 (resultCode={code}). 키 승인 상태를 확인할 것.")
+                break
+            rows += [{c.tag: (c.text or "").strip() for c in it} for it in items]
+    except (RuntimeError, ET.ParseError) as ex:
+        log(f"  ! 공공데이터포털: 받지 못했다 ({ex})")
+        last = _last_rows()
+        if last is None:
+            raise
+        when, prev = last
+        keep_from = today - dt.timedelta(days=KEEP_ENDED_DAYS)
+        keep = [r for r in prev if (parse_date(r.get("endDate", "")) or keep_from) >= keep_from]
+        log(f"  ! 공공데이터포털: {when}에 받은 {len(prev)}건 가운데 {len(keep)}건으로 대신한다")
+        return keep
+    if rows:
+        CACHE.mkdir(parents=True, exist_ok=True)
+        DATA_GO_KR_LAST.write_text(json.dumps(
+            {"fetchedAt": dt.datetime.now(KST).replace(microsecond=0).isoformat(), "rows": rows}, ensure_ascii=False),
+            encoding="utf-8")
     return rows
 
 
@@ -539,7 +578,7 @@ def datagokr_performances(f: Fetcher, key: str, rows: list[dict[str, str]], toda
             item = ET.fromstring(f.get(f"{DATA_GO_KR_DETAIL}?{q}", ttl_hours=24 * 7).strip()).find(".//item")
             if item is not None:
                 d = {c.tag: html.unescape(strip_tags(html.unescape(c.text or ""))).strip() for c in item}
-        except (ET.ParseError, OSError) as ex:
+        except (ET.ParseError, OSError, RuntimeError) as ex:
             log(f"  공연 상세 실패 ({r.get('seq')}): {ex}")
         sessions = sorted(g["sessions"])
         url = d.get("url", "")
