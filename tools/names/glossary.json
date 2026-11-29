@@ -1,0 +1,1932 @@
+{
+ "_설명": "영어 이름 용어집. 번역하지 않고 정해 쓰는 말. 바꾸면 version 을 올린다 (translations_en.json 의 gv 가 다른 항목은 다시 만든다). tools/translate_names.py 가 읽는다.",
+ "version": 1,
+ "regionOverride": {
+  "전남광주": "Jeonnam Gwangju",
+  "세종": "Sejong",
+  "제주": "Jeju",
+  "강원": "Gangwon"
+ },
+ "regions": [
+  "서울",
+  "부산",
+  "대구",
+  "인천",
+  "광주",
+  "대전",
+  "울산",
+  "세종",
+  "경기",
+  "강원",
+  "충북",
+  "충남",
+  "전북",
+  "전남",
+  "경북",
+  "경남",
+  "제주",
+  "전남광주",
+  "경상",
+  "전라",
+  "충청",
+  "경상북도",
+  "경상남도",
+  "전라북도",
+  "전라남도",
+  "충청북도",
+  "충청남도",
+  "강원도",
+  "경기도",
+  "제주도",
+  "수원",
+  "성남",
+  "고양",
+  "용인",
+  "부천",
+  "안산",
+  "안양",
+  "남양주",
+  "화성",
+  "평택",
+  "의정부",
+  "시흥",
+  "파주",
+  "김포",
+  "광명",
+  "광주",
+  "군포",
+  "하남",
+  "오산",
+  "이천",
+  "안성",
+  "의왕",
+  "양주",
+  "포천",
+  "여주",
+  "동두천",
+  "과천",
+  "가평",
+  "양평",
+  "연천",
+  "강화",
+  "옹진",
+  "춘천",
+  "원주",
+  "강릉",
+  "동해",
+  "태백",
+  "속초",
+  "삼척",
+  "홍천",
+  "횡성",
+  "영월",
+  "평창",
+  "정선",
+  "철원",
+  "화천",
+  "양구",
+  "인제",
+  "고성",
+  "양양",
+  "청주",
+  "충주",
+  "제천",
+  "보은",
+  "옥천",
+  "영동",
+  "증평",
+  "진천",
+  "괴산",
+  "음성",
+  "단양",
+  "천안",
+  "공주",
+  "보령",
+  "아산",
+  "서산",
+  "논산",
+  "계룡",
+  "당진",
+  "금산",
+  "부여",
+  "서천",
+  "청양",
+  "홍성",
+  "예산",
+  "태안",
+  "전주",
+  "군산",
+  "익산",
+  "정읍",
+  "남원",
+  "김제",
+  "완주",
+  "진안",
+  "무주",
+  "장수",
+  "임실",
+  "순창",
+  "고창",
+  "부안",
+  "목포",
+  "여수",
+  "순천",
+  "나주",
+  "광양",
+  "담양",
+  "곡성",
+  "구례",
+  "고흥",
+  "보성",
+  "화순",
+  "장흥",
+  "강진",
+  "해남",
+  "영암",
+  "무안",
+  "함평",
+  "영광",
+  "장성",
+  "완도",
+  "진도",
+  "신안",
+  "포항",
+  "경주",
+  "김천",
+  "안동",
+  "구미",
+  "영주",
+  "영천",
+  "상주",
+  "문경",
+  "경산",
+  "군위",
+  "의성",
+  "청송",
+  "영양",
+  "영덕",
+  "청도",
+  "고령",
+  "성주",
+  "칠곡",
+  "예천",
+  "봉화",
+  "울진",
+  "울릉",
+  "창원",
+  "진주",
+  "통영",
+  "사천",
+  "김해",
+  "밀양",
+  "거제",
+  "양산",
+  "의령",
+  "함안",
+  "창녕",
+  "남해",
+  "하동",
+  "산청",
+  "함양",
+  "거창",
+  "합천",
+  "마산",
+  "진해",
+  "울주",
+  "달성",
+  "서귀포"
+ ],
+ "names": [
+  {
+   "ko": "숭례문",
+   "en": "Sungnyemun Gate",
+   "bare": "Sungnyemun"
+  },
+  {
+   "ko": "흥인지문",
+   "en": "Heunginjimun Gate",
+   "bare": "Heunginjimun"
+  },
+  {
+   "ko": "남대문",
+   "en": "Namdaemun Gate",
+   "bare": "Namdaemun"
+  },
+  {
+   "ko": "동대문",
+   "en": "Dongdaemun Gate",
+   "bare": "Dongdaemun"
+  },
+  {
+   "ko": "광화문",
+   "en": "Gwanghwamun Gate",
+   "bare": "Gwanghwamun"
+  },
+  {
+   "ko": "경복궁",
+   "en": "Gyeongbokgung Palace",
+   "bare": "Gyeongbokgung"
+  },
+  {
+   "ko": "창덕궁",
+   "en": "Changdeokgung Palace",
+   "bare": "Changdeokgung"
+  },
+  {
+   "ko": "창경궁",
+   "en": "Changgyeonggung Palace",
+   "bare": "Changgyeonggung"
+  },
+  {
+   "ko": "덕수궁",
+   "en": "Deoksugung Palace",
+   "bare": "Deoksugung"
+  },
+  {
+   "ko": "경희궁",
+   "en": "Gyeonghuigung Palace",
+   "bare": "Gyeonghuigung"
+  },
+  {
+   "ko": "종묘",
+   "en": "Jongmyo Shrine",
+   "bare": "Jongmyo"
+  },
+  {
+   "ko": "사직단",
+   "en": "Sajikdan Altar",
+   "bare": "Sajikdan"
+  },
+  {
+   "ko": "수원화성",
+   "en": "Suwon Hwaseong Fortress",
+   "bare": "Suwon Hwaseong"
+  },
+  {
+   "ko": "화성행궁",
+   "en": "Hwaseong Haenggung Palace",
+   "bare": "Hwaseong Haenggung"
+  },
+  {
+   "ko": "남한산성",
+   "en": "Namhansanseong Fortress",
+   "bare": "Namhansanseong"
+  },
+  {
+   "ko": "불국사",
+   "en": "Bulguksa Temple",
+   "bare": "Bulguksa"
+  },
+  {
+   "ko": "석굴암",
+   "en": "Seokguram Grotto",
+   "bare": "Seokguram"
+  },
+  {
+   "ko": "다보탑",
+   "en": "Dabotap Pagoda",
+   "bare": "Dabotap"
+  },
+  {
+   "ko": "석가탑",
+   "en": "Seokgatap Pagoda",
+   "bare": "Seokgatap"
+  },
+  {
+   "ko": "첨성대",
+   "en": "Cheomseongdae Observatory",
+   "bare": "Cheomseongdae"
+  },
+  {
+   "ko": "해인사",
+   "en": "Haeinsa Temple",
+   "bare": "Haeinsa"
+  },
+  {
+   "ko": "통도사",
+   "en": "Tongdosa Temple",
+   "bare": "Tongdosa"
+  },
+  {
+   "ko": "송광사",
+   "en": "Songgwangsa Temple",
+   "bare": "Songgwangsa"
+  },
+  {
+   "ko": "범어사",
+   "en": "Beomeosa Temple",
+   "bare": "Beomeosa"
+  },
+  {
+   "ko": "법주사",
+   "en": "Beopjusa Temple",
+   "bare": "Beopjusa"
+  },
+  {
+   "ko": "부석사",
+   "en": "Buseoksa Temple",
+   "bare": "Buseoksa"
+  },
+  {
+   "ko": "화엄사",
+   "en": "Hwaeomsa Temple",
+   "bare": "Hwaeomsa"
+  },
+  {
+   "ko": "황룡사",
+   "en": "Hwangnyongsa Temple",
+   "bare": "Hwangnyongsa"
+  },
+  {
+   "ko": "분황사",
+   "en": "Bunhwangsa Temple",
+   "bare": "Bunhwangsa"
+  },
+  {
+   "ko": "천마총",
+   "en": "Cheonmachong Tomb",
+   "bare": "Cheonmachong"
+  },
+  {
+   "ko": "황남대총",
+   "en": "Hwangnamdaechong Tomb",
+   "bare": "Hwangnamdaechong"
+  },
+  {
+   "ko": "대릉원",
+   "en": "Daereungwon Tomb Complex",
+   "bare": "Daereungwon"
+  },
+  {
+   "ko": "하회마을",
+   "en": "Hahoe Village",
+   "bare": "Hahoe"
+  },
+  {
+   "ko": "양동마을",
+   "en": "Yangdong Village",
+   "bare": "Yangdong"
+  },
+  {
+   "ko": "경회루",
+   "en": "Gyeonghoeru Pavilion",
+   "bare": "Gyeonghoeru"
+  },
+  {
+   "ko": "근정전",
+   "en": "Geunjeongjeon Hall",
+   "bare": "Geunjeongjeon"
+  },
+  {
+   "ko": "보신각",
+   "en": "Bosingak Pavilion",
+   "bare": "Bosingak"
+  },
+  {
+   "ko": "고인돌",
+   "en": "Dolmen",
+   "bare": "Dolmen"
+  },
+  {
+   "ko": "국립중앙박물관",
+   "en": "National Museum of Korea"
+  },
+  {
+   "ko": "국립고궁박물관",
+   "en": "National Palace Museum of Korea"
+  },
+  {
+   "ko": "국립민속박물관",
+   "en": "National Folk Museum of Korea"
+  },
+  {
+   "ko": "국립현대미술관",
+   "en": "National Museum of Modern and Contemporary Art"
+  },
+  {
+   "ko": "국립한글박물관",
+   "en": "National Hangeul Museum"
+  },
+  {
+   "ko": "국립조선왕조실록박물관",
+   "en": "National Museum of the Annals of the Joseon Dynasty"
+  },
+  {
+   "ko": "국립대한민국임시정부기념관",
+   "en": "National Memorial Museum of the Korean Provisional Government"
+  },
+  {
+   "ko": "국립농업박물관",
+   "en": "National Agricultural Museum of Korea"
+  },
+  {
+   "ko": "국립해양박물관",
+   "en": "National Maritime Museum"
+  },
+  {
+   "ko": "국립항공박물관",
+   "en": "National Aviation Museum of Korea"
+  },
+  {
+   "ko": "국립과천과학관",
+   "en": "Gwacheon National Science Museum"
+  },
+  {
+   "ko": "대한민국역사박물관",
+   "en": "National Museum of Korean Contemporary History"
+  },
+  {
+   "ko": "서울역사박물관",
+   "en": "Seoul Museum of History"
+  },
+  {
+   "ko": "간송미술관",
+   "en": "Kansong Art Museum"
+  },
+  {
+   "ko": "리움미술관",
+   "en": "Leeum Museum of Art"
+  },
+  {
+   "ko": "독립기념관",
+   "en": "Independence Hall of Korea"
+  },
+  {
+   "ko": "전쟁기념관",
+   "en": "War Memorial of Korea"
+  },
+  {
+   "ko": "국가유산청",
+   "en": "Korea Heritage Service"
+  },
+  {
+   "ko": "문화재청",
+   "en": "Cultural Heritage Administration"
+  },
+  {
+   "ko": "대한민국",
+   "en": "Korea"
+  },
+  {
+   "ko": "한국",
+   "en": "Korea"
+  },
+  {
+   "ko": "백제",
+   "en": "Baekje"
+  },
+  {
+   "ko": "신라",
+   "en": "Silla"
+  },
+  {
+   "ko": "고구려",
+   "en": "Goguryeo"
+  },
+  {
+   "ko": "고려",
+   "en": "Goryeo"
+  },
+  {
+   "ko": "조선",
+   "en": "Joseon"
+  },
+  {
+   "ko": "가야",
+   "en": "Gaya"
+  },
+  {
+   "ko": "통일신라",
+   "en": "Unified Silla"
+  },
+  {
+   "ko": "대한제국",
+   "en": "Korean Empire"
+  },
+  {
+   "ko": "발해",
+   "en": "Balhae"
+  },
+  {
+   "ko": "삼국시대",
+   "en": "Three Kingdoms Period"
+  },
+  {
+   "ko": "세종대왕",
+   "en": "King Sejong the Great",
+   "bare": "Sejong"
+  },
+  {
+   "ko": "이순신",
+   "en": "Yi Sun-sin"
+  },
+  {
+   "ko": "안중근",
+   "en": "Ahn Jung-geun"
+  },
+  {
+   "ko": "안중근의사",
+   "en": "Ahn Jung-geun"
+  },
+  {
+   "ko": "김정희",
+   "en": "Kim Jeong-hui"
+  },
+  {
+   "ko": "김홍도",
+   "en": "Kim Hong-do"
+  },
+  {
+   "ko": "신윤복",
+   "en": "Shin Yun-bok"
+  },
+  {
+   "ko": "정약용",
+   "en": "Jeong Yak-yong"
+  },
+  {
+   "ko": "이황",
+   "en": "Yi Hwang"
+  },
+  {
+   "ko": "신사임당",
+   "en": "Shin Saimdang"
+  },
+  {
+   "ko": "정조",
+   "en": "King Jeongjo"
+  },
+  {
+   "ko": "무령왕",
+   "en": "King Muryeong"
+  },
+  {
+   "ko": "무령왕릉",
+   "en": "Royal Tomb of King Muryeong"
+  },
+  {
+   "ko": "유관순",
+   "en": "Yu Gwan-sun"
+  },
+  {
+   "ko": "김구",
+   "en": "Kim Gu"
+  },
+  {
+   "ko": "훈민정음",
+   "en": "Hunminjeongeum"
+  },
+  {
+   "ko": "조선왕조실록",
+   "en": "Annals of the Joseon Dynasty"
+  },
+  {
+   "ko": "팔만대장경",
+   "en": "Tripitaka Koreana"
+  },
+  {
+   "ko": "고려대장경",
+   "en": "Tripitaka Koreana"
+  },
+  {
+   "ko": "동의보감",
+   "en": "Donguibogam"
+  },
+  {
+   "ko": "직지",
+   "en": "Jikji"
+  },
+  {
+   "ko": "월인석보",
+   "en": "Worinseokbo"
+  },
+  {
+   "ko": "승정원일기",
+   "en": "Seungjeongwon Ilgi (Diaries of the Royal Secretariat)"
+  },
+  {
+   "ko": "불천위",
+   "en": "Bulcheonwi"
+  },
+  {
+   "ko": "대가야",
+   "en": "Daegaya"
+  },
+  {
+   "ko": "불교중앙박물관",
+   "en": "Buddhist Central Museum"
+  },
+  {
+   "ko": "대한불교조계종",
+   "en": "Jogye Order of Korean Buddhism"
+  },
+  {
+   "ko": "국립해양문화재연구소",
+   "en": "National Research Institute of Maritime Cultural Heritage"
+  },
+  {
+   "ko": "아모레퍼시픽",
+   "en": "Amorepacific"
+  },
+  {
+   "ko": "코리아나",
+   "en": "Coreana"
+  },
+  {
+   "ko": "태릉선수촌",
+   "en": "Taereung Athletes' Village"
+  },
+  {
+   "ko": "육군사관학교",
+   "en": "Korea Military Academy"
+  },
+  {
+   "ko": "해군사관학교",
+   "en": "Korea Naval Academy"
+  },
+  {
+   "ko": "고려대학교",
+   "en": "Korea University"
+  },
+  {
+   "ko": "서울대학교",
+   "en": "Seoul National University"
+  },
+  {
+   "ko": "성균관대학교",
+   "en": "Sungkyunkwan University"
+  },
+  {
+   "ko": "경북대학교",
+   "en": "Kyungpook National University"
+  },
+  {
+   "ko": "숙명여자대학교",
+   "en": "Sookmyung Women's University"
+  },
+  {
+   "ko": "숭실대학교",
+   "en": "Soongsil University"
+  },
+  {
+   "ko": "명지대학교",
+   "en": "Myongji University"
+  },
+  {
+   "ko": "동아대학교",
+   "en": "Dong-A University"
+  },
+  {
+   "ko": "이화여자대학교",
+   "en": "Ewha Womans University"
+  },
+  {
+   "ko": "연세대학교",
+   "en": "Yonsei University"
+  },
+  {
+   "ko": "건국대학교",
+   "en": "Konkuk University"
+  },
+  {
+   "ko": "경남대학교",
+   "en": "Kyungnam University"
+  },
+  {
+   "ko": "성균관",
+   "en": "Seonggyungwan"
+  },
+  {
+   "ko": "한라산",
+   "en": "Hallasan Mountain",
+   "bare": "Hallasan"
+  },
+  {
+   "ko": "남산",
+   "en": "Namsan"
+  },
+  {
+   "ko": "팔공산",
+   "en": "Palgongsan Mountain",
+   "bare": "Palgongsan"
+  },
+  {
+   "ko": "태극기",
+   "en": "Taegeukgi"
+  }
+ ],
+ "words": [
+  [
+   "판소리",
+   "Pansori"
+  ],
+  [
+   "국악",
+   "Gugak"
+  ],
+  [
+   "국악단",
+   "Gugak Orchestra"
+  ],
+  [
+   "국악원",
+   "Gugak Center"
+  ],
+  [
+   "국악관현악단",
+   "Gugak Orchestra"
+  ],
+  [
+   "시립국악단",
+   "Municipal Gugak Orchestra"
+  ],
+  [
+   "탈춤",
+   "Talchum (Mask Dance)"
+  ],
+  [
+   "사물놀이",
+   "Samulnori"
+  ],
+  [
+   "풍물",
+   "Pungmul"
+  ],
+  [
+   "농악",
+   "Nongak (Farmers' Music)"
+  ],
+  [
+   "국궁",
+   "Gukgung (Korean Archery)"
+  ],
+  [
+   "다례",
+   "Darye (Tea Ceremony)"
+  ],
+  [
+   "다도",
+   "Dado (Tea Ceremony)"
+  ],
+  [
+   "제례",
+   "Jerye (Ancestral Rite)"
+  ],
+  [
+   "제사",
+   "Ancestral Rite"
+  ],
+  [
+   "불천위제사",
+   "Bulcheonwi Ancestral Rite"
+  ],
+  [
+   "종묘제례악",
+   "Jongmyo Jeryeak"
+  ],
+  [
+   "종묘제례",
+   "Jongmyo Jerye"
+  ],
+  [
+   "향음주례",
+   "Hyangeumjurye (Community Drinking Rite)"
+  ],
+  [
+   "석전대제",
+   "Seokjeon Daeje"
+  ],
+  [
+   "관례",
+   "Gwallye (Coming-of-age Ceremony)"
+  ],
+  [
+   "전통혼례",
+   "Traditional Wedding"
+  ],
+  [
+   "한복",
+   "Hanbok"
+  ],
+  [
+   "한옥",
+   "Hanok"
+  ],
+  [
+   "한지",
+   "Hanji (Korean Paper)"
+  ],
+  [
+   "한글",
+   "Hangeul"
+  ],
+  [
+   "김치",
+   "Kimchi"
+  ],
+  [
+   "가야금",
+   "Gayageum"
+  ],
+  [
+   "거문고",
+   "Geomungo"
+  ],
+  [
+   "대금",
+   "Daegeum"
+  ],
+  [
+   "해금",
+   "Haegeum"
+  ],
+  [
+   "피리",
+   "Piri"
+  ],
+  [
+   "장구",
+   "Janggu"
+  ],
+  [
+   "아쟁",
+   "Ajaeng"
+  ],
+  [
+   "단소",
+   "Danso"
+  ],
+  [
+   "정가",
+   "Jeongga"
+  ],
+  [
+   "가곡",
+   "Gagok"
+  ],
+  [
+   "시조",
+   "Sijo"
+  ],
+  [
+   "민요",
+   "Minyo (Folk Song)"
+  ],
+  [
+   "아리랑",
+   "Arirang"
+  ],
+  [
+   "강강술래",
+   "Ganggangsullae"
+  ],
+  [
+   "줄타기",
+   "Jultagi (Tightrope Walking)"
+  ],
+  [
+   "씨름",
+   "Ssireum"
+  ],
+  [
+   "택견",
+   "Taekkyeon"
+  ],
+  [
+   "태권도",
+   "Taekwondo"
+  ],
+  [
+   "단청",
+   "Dancheong"
+  ],
+  [
+   "선비",
+   "Seonbi"
+  ],
+  [
+   "종가",
+   "Jongga"
+  ],
+  [
+   "종갓집",
+   "Jongga"
+  ],
+  [
+   "고택",
+   "Gotaek (Historic House)"
+  ],
+  [
+   "종택",
+   "Jongtaek (Head House)"
+  ],
+  [
+   "향교",
+   "Hyanggyo"
+  ],
+  [
+   "서원",
+   "Seowon"
+  ],
+  [
+   "향교·서원",
+   "Hyanggyo and Seowon"
+  ],
+  [
+   "오일장",
+   "Five-day Market"
+  ],
+  [
+   "5일장",
+   "Five-day Market"
+  ],
+  [
+   "전통시장",
+   "Traditional Market"
+  ],
+  [
+   "국보",
+   "National Treasure"
+  ],
+  [
+   "보물",
+   "Treasure"
+  ],
+  [
+   "사적",
+   "Historic Site"
+  ],
+  [
+   "국가유산",
+   "National Heritage"
+  ],
+  [
+   "문화유산",
+   "Cultural Heritage"
+  ],
+  [
+   "세계유산",
+   "World Heritage"
+  ],
+  [
+   "무형유산",
+   "Intangible Heritage"
+  ],
+  [
+   "옹기",
+   "Onggi"
+  ],
+  [
+   "방짜유기",
+   "Bangjja Bronzeware"
+  ],
+  [
+   "유기",
+   "Yugi Bronzeware"
+  ],
+  [
+   "석탑",
+   "Stone Pagoda"
+  ],
+  [
+   "석등",
+   "Stone Lantern"
+  ],
+  [
+   "승탑",
+   "Stupa"
+  ],
+  [
+   "부도",
+   "Stupa"
+  ],
+  [
+   "당간지주",
+   "Flagpole Supports"
+  ],
+  [
+   "동종",
+   "Bronze Bell"
+  ],
+  [
+   "범종",
+   "Buddhist Bell"
+  ],
+  [
+   "석조여래좌상",
+   "Stone Seated Buddha"
+  ],
+  [
+   "석조여래입상",
+   "Stone Standing Buddha"
+  ],
+  [
+   "마애여래좌상",
+   "Rock-carved Seated Buddha"
+  ],
+  [
+   "마애여래입상",
+   "Rock-carved Standing Buddha"
+  ],
+  [
+   "마애불",
+   "Rock-carved Buddha"
+  ],
+  [
+   "석조비로자나불좌상",
+   "Stone Seated Vairocana Buddha"
+  ],
+  [
+   "철조여래좌상",
+   "Iron Seated Buddha"
+  ],
+  [
+   "철조비로자나불좌상",
+   "Iron Seated Vairocana Buddha"
+  ],
+  [
+   "석조보살좌상",
+   "Stone Seated Bodhisattva"
+  ],
+  [
+   "괘불탱",
+   "Gwaebul (Large Hanging Buddhist Painting)"
+  ],
+  [
+   "괘불도",
+   "Gwaebul (Large Hanging Buddhist Painting)"
+  ],
+  [
+   "석빙고",
+   "Seokbinggo (Stone Ice Storage)"
+  ],
+  [
+   "청자",
+   "Celadon"
+  ],
+  [
+   "백자",
+   "White Porcelain"
+  ],
+  [
+   "분청사기",
+   "Buncheong Ware"
+  ],
+  [
+   "매병",
+   "Maebyeong (Prunus Vase)"
+  ],
+  [
+   "대웅전",
+   "Daeungjeon Hall"
+  ],
+  [
+   "대웅보전",
+   "Daeungbojeon Hall"
+  ],
+  [
+   "극락전",
+   "Geungnakjeon Hall"
+  ],
+  [
+   "극락보전",
+   "Geungnakbojeon Hall"
+  ],
+  [
+   "대성전",
+   "Daeseongjeon Hall"
+  ],
+  [
+   "명륜당",
+   "Myeongnyundang Hall"
+  ],
+  [
+   "일주문",
+   "Iljumun Gate"
+  ],
+  [
+   "천왕문",
+   "Cheonwangmun Gate"
+  ],
+  [
+   "고분",
+   "Tomb"
+  ],
+  [
+   "고분군",
+   "Tombs"
+  ],
+  [
+   "동·서",
+   "East and West"
+  ],
+  [
+   "동",
+   "East"
+  ],
+  [
+   "서",
+   "West"
+  ],
+  [
+   "항아리",
+   "Jar"
+  ],
+  [
+   "대강당",
+   "Main Auditorium"
+  ]
+ ],
+ "stemWords": [
+  [
+   "경찰",
+   "Police"
+  ],
+  [
+   "농업",
+   "Agriculture"
+  ],
+  [
+   "해양",
+   "Maritime"
+  ],
+  [
+   "민속",
+   "Folk"
+  ],
+  [
+   "역사",
+   "History"
+  ],
+  [
+   "전쟁",
+   "War"
+  ],
+  [
+   "철도",
+   "Railway"
+  ],
+  [
+   "교육",
+   "Education"
+  ],
+  [
+   "화폐",
+   "Currency"
+  ],
+  [
+   "도자기",
+   "Ceramics"
+  ],
+  [
+   "도자",
+   "Ceramics"
+  ],
+  [
+   "공예",
+   "Craft"
+  ],
+  [
+   "근현대사",
+   "Modern History"
+  ],
+  [
+   "근대",
+   "Modern"
+  ],
+  [
+   "향토",
+   "Local"
+  ],
+  [
+   "음식",
+   "Food"
+  ],
+  [
+   "향토음식",
+   "Local Food"
+  ],
+  [
+   "선사",
+   "Prehistory"
+  ],
+  [
+   "인삼",
+   "Ginseng"
+  ],
+  [
+   "소금",
+   "Salt"
+  ],
+  [
+   "자수",
+   "Embroidery"
+  ],
+  [
+   "등대",
+   "Lighthouse"
+  ],
+  [
+   "불교",
+   "Buddhist"
+  ],
+  [
+   "성보",
+   "Buddhist"
+  ],
+  [
+   "어린이",
+   "Children's"
+  ],
+  [
+   "과학",
+   "Science"
+  ],
+  [
+   "자연사",
+   "Natural History"
+  ],
+  [
+   "시립",
+   "Municipal"
+  ],
+  [
+   "생활사",
+   "Life History"
+  ],
+  [
+   "평화",
+   "Peace"
+  ],
+  [
+   "항일",
+   "Anti-Japanese"
+  ],
+  [
+   "독립운동",
+   "Independence Movement"
+  ],
+  [
+   "체험",
+   "Experience"
+  ],
+  [
+   "고인쇄",
+   "Early Printing"
+  ],
+  [
+   "암각화",
+   "Petroglyph"
+  ],
+  [
+   "인문학",
+   "Humanities"
+  ],
+  [
+   "이민사",
+   "Immigration History"
+  ],
+  [
+   "어촌",
+   "Fishing Village"
+  ],
+  [
+   "의약",
+   "Pharmaceutical"
+  ],
+  [
+   "화장",
+   "Cosmetics"
+  ],
+  [
+   "아트",
+   "Art"
+  ],
+  [
+   "육군",
+   "Army"
+  ],
+  [
+   "해군",
+   "Navy"
+  ],
+  [
+   "공군",
+   "Air Force"
+  ],
+  [
+   "유물",
+   "Artifact"
+  ],
+  [
+   "해양문화재",
+   "Maritime Cultural Heritage"
+  ],
+  [
+   "광역시립",
+   "Metropolitan City"
+  ],
+  [
+   "광역시",
+   "Metropolitan City"
+  ],
+  [
+   "특별시",
+   "Metropolitan City"
+  ],
+  [
+   "특별자치도",
+   "Special Self-Governing Province"
+  ],
+  [
+   "중앙",
+   "Jungang"
+  ],
+  [
+   "종합",
+   "Jonghap"
+  ],
+  [
+   "전통",
+   "Traditional"
+  ],
+  [
+   "제일",
+   "Jeil"
+  ],
+  [
+   "자유",
+   "Jayu"
+  ],
+  [
+   "번개",
+   "Beongae"
+  ],
+  [
+   "풍물",
+   "Pungmul"
+  ],
+  [
+   "건어물",
+   "Dried Fish"
+  ],
+  [
+   "공구",
+   "Tool"
+  ],
+  [
+   "패션",
+   "Fashion"
+  ],
+  [
+   "관광",
+   "Tourist"
+  ],
+  [
+   "상가",
+   "Sangga"
+  ],
+  [
+   "한독",
+   "Handok"
+  ],
+  [
+   "문화",
+   "Culture"
+  ]
+ ],
+ "generics": [
+  [
+   "시장",
+   "Market"
+  ],
+  [
+   "전통시장",
+   "Traditional Market"
+  ],
+  [
+   "재래시장",
+   "Traditional Market"
+  ],
+  [
+   "공설시장",
+   "Public Market"
+  ],
+  [
+   "상설시장",
+   "Market"
+  ],
+  [
+   "골목시장",
+   "Alley Market"
+  ],
+  [
+   "5일시장",
+   "Five-day Market"
+  ],
+  [
+   "오일시장",
+   "Five-day Market"
+  ],
+  [
+   "5일장",
+   "Five-day Market"
+  ],
+  [
+   "오일장",
+   "Five-day Market"
+  ],
+  [
+   "수산시장",
+   "Fish Market"
+  ],
+  [
+   "수산물시장",
+   "Seafood Market"
+  ],
+  [
+   "도매시장",
+   "Wholesale Market"
+  ],
+  [
+   "새벽시장",
+   "Dawn Market"
+  ],
+  [
+   "인삼시장",
+   "Ginseng Market"
+  ],
+  [
+   "약초시장",
+   "Herbal Medicine Market"
+  ],
+  [
+   "약령시장",
+   "Herbal Medicine Market"
+  ],
+  [
+   "약령시",
+   "Herbal Medicine Market"
+  ],
+  [
+   "축산물시장",
+   "Livestock Products Market"
+  ],
+  [
+   "농산물시장",
+   "Farm Products Market"
+  ],
+  [
+   "청과시장",
+   "Fruit and Vegetable Market"
+  ],
+  [
+   "공구상가",
+   "Tool Shopping Arcade"
+  ],
+  [
+   "지하상가",
+   "Underground Shopping Center"
+  ],
+  [
+   "상가",
+   "Shopping Arcade"
+  ],
+  [
+   "장터",
+   "Market"
+  ],
+  [
+   "거리",
+   "Street"
+  ],
+  [
+   "먹자골목",
+   "Food Alley"
+  ],
+  [
+   "골목",
+   "Alley"
+  ],
+  [
+   "박물관",
+   "Museum"
+  ],
+  [
+   "미술관",
+   "Art Museum"
+  ],
+  [
+   "기념관",
+   "Memorial Hall"
+  ],
+  [
+   "역사관",
+   "History Museum"
+  ],
+  [
+   "전시관",
+   "Exhibition Hall"
+  ],
+  [
+   "민속박물관",
+   "Folk Museum"
+  ],
+  [
+   "역사박물관",
+   "History Museum"
+  ],
+  [
+   "성보박물관",
+   "Buddhist Museum"
+  ],
+  [
+   "생가기념관",
+   "Birthplace Memorial Hall"
+  ],
+  [
+   "생가",
+   "Birthplace"
+  ],
+  [
+   "문화원",
+   "Cultural Center"
+  ],
+  [
+   "문화재단",
+   "Cultural Foundation"
+  ],
+  [
+   "재단",
+   "Foundation"
+  ],
+  [
+   "대학교박물관",
+   "University Museum"
+  ],
+  [
+   "대학교",
+   "University"
+  ],
+  [
+   "대학",
+   "University"
+  ],
+  [
+   "향교",
+   "Hyanggyo"
+  ],
+  [
+   "서원",
+   "Seowon"
+  ],
+  [
+   "고택",
+   "Historic House"
+  ],
+  [
+   "종택",
+   "Head House"
+  ],
+  [
+   "종가",
+   "Jongga"
+  ],
+  [
+   "한옥마을",
+   "Hanok Village"
+  ],
+  [
+   "민속마을",
+   "Folk Village"
+  ],
+  [
+   "마을",
+   "Village"
+  ],
+  [
+   "공원",
+   "Park"
+  ],
+  [
+   "도서관",
+   "Library"
+  ],
+  [
+   "문화관",
+   "Culture Center"
+  ],
+  [
+   "예술회관",
+   "Arts Center"
+  ],
+  [
+   "문화예술회관",
+   "Arts Center"
+  ],
+  [
+   "아트센터",
+   "Art Center"
+  ],
+  [
+   "갤러리",
+   "Gallery"
+  ],
+  [
+   "성당",
+   "Cathedral"
+  ],
+  [
+   "교회",
+   "Church"
+  ],
+  [
+   "국악원",
+   "Gugak Center"
+  ],
+  [
+   "전수관",
+   "Training Center"
+  ],
+  [
+   "고분군",
+   "Tombs"
+  ],
+  [
+   "고분",
+   "Tomb"
+  ],
+  [
+   "왕릉",
+   "Royal Tomb"
+  ],
+  [
+   "유적",
+   "Historic Site"
+  ],
+  [
+   "유적지",
+   "Historic Site"
+  ],
+  [
+   "연구소",
+   "Research Institute"
+  ],
+  [
+   "공설운동장",
+   "Public Stadium"
+  ],
+  [
+   "운동장",
+   "Stadium"
+  ],
+  [
+   "세계유산센터",
+   "World Heritage Center"
+  ],
+  [
+   "시청",
+   "City Hall"
+  ],
+  [
+   "군청",
+   "County Office"
+  ],
+  [
+   "문고",
+   "Library"
+  ],
+  [
+   "사업회",
+   "Association"
+  ],
+  [
+   "기념사업회",
+   "Memorial Association"
+  ],
+  [
+   "도서관",
+   "Library"
+  ],
+  [
+   "향교재단",
+   "Hyanggyo Foundation"
+  ],
+  [
+   "교회사연구소",
+   "Institute of Church History"
+  ]
+ ],
+ "wholes": [
+  {
+   "ko": "사지",
+   "en": "Temple Site",
+   "anywhere": true
+  },
+  {
+   "ko": "산성",
+   "en": "Fortress",
+   "anywhere": true
+  },
+  {
+   "ko": "읍성",
+   "en": "Fortress",
+   "anywhere": true
+  },
+  {
+   "ko": "사",
+   "en": "Temple",
+   "anywhere": true
+  },
+  {
+   "ko": "궁",
+   "en": "Palace",
+   "anywhere": true
+  },
+  {
+   "ko": "암",
+   "en": "Hermitage"
+  },
+  {
+   "ko": "탑",
+   "en": "Pagoda"
+  },
+  {
+   "ko": "문",
+   "en": "Gate"
+  },
+  {
+   "ko": "루",
+   "en": "Pavilion"
+  },
+  {
+   "ko": "정",
+   "en": "Pavilion"
+  },
+  {
+   "ko": "대",
+   "en": "Pavilion"
+  },
+  {
+   "ko": "각",
+   "en": "Pavilion"
+  },
+  {
+   "ko": "전",
+   "en": "Hall"
+  },
+  {
+   "ko": "당",
+   "en": "Hall"
+  },
+  {
+   "ko": "헌",
+   "en": "House"
+  },
+  {
+   "ko": "릉",
+   "en": "Royal Tomb"
+  },
+  {
+   "ko": "총",
+   "en": "Tomb"
+  },
+  {
+   "ko": "비",
+   "en": "Stele"
+  },
+  {
+   "ko": "교",
+   "en": "Bridge"
+  }
+ ],
+ "wholeExceptions": [
+  "역사",
+  "교사",
+  "기사",
+  "행사",
+  "회사",
+  "여사",
+  "조사",
+  "감사",
+  "인사",
+  "봉사",
+  "의사",
+  "강사",
+  "도사",
+  "무사",
+  "선사",
+  "신사",
+  "국사",
+  "판사",
+  "검사",
+  "변호사",
+  "미술사",
+  "문화사",
+  "근현대사",
+  "향토사",
+  "생활사",
+  "열사",
+  "지사",
+  "대사",
+  "학사",
+  "가문",
+  "학문",
+  "논문",
+  "한문",
+  "주문",
+  "질문",
+  "명문",
+  "본당",
+  "식당",
+  "정당",
+  "제당",
+  "강당",
+  "수정",
+  "일정",
+  "과정",
+  "가정",
+  "선정",
+  "결정",
+  "인정",
+  "감정",
+  "세대",
+  "시대",
+  "현대",
+  "근대",
+  "고대",
+  "무대",
+  "기대",
+  "생각",
+  "시각",
+  "감각",
+  "사전",
+  "고전",
+  "도전",
+  "특전",
+  "축전",
+  "전전",
+  "경전",
+  "궁전"
+ ],
+ "prefixes": [
+  [
+   "국립",
+   "National"
+  ],
+  [
+   "시립",
+   "Municipal"
+  ],
+  [
+   "도립",
+   "Provincial"
+  ],
+  [
+   "군립",
+   "County"
+  ],
+  [
+   "구립",
+   "District"
+  ]
+ ],
+ "numbers": {
+  "이": "Two",
+  "삼": "Three",
+  "사": "Four",
+  "오": "Five",
+  "육": "Six",
+  "칠": "Seven",
+  "팔": "Eight",
+  "구": "Nine",
+  "십": "Ten",
+  "십삼": "Thirteen",
+  "구층": "Nine"
+ },
+ "ambiguousRegions": [
+  "대전",
+  "영광",
+  "보은",
+  "화성",
+  "고성",
+  "진도",
+  "세종",
+  "정선",
+  "부안",
+  "의성",
+  "청송",
+  "무안",
+  "완도",
+  "광양",
+  "성주",
+  "고령",
+  "함평",
+  "장수",
+  "단양",
+  "옥천",
+  "음성",
+  "안성",
+  "광주"
+ ]
+}
