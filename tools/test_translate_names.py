@@ -3,7 +3,9 @@
 python3 -m unittest discover -s tools -p 'test_*.py'
 """
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
 import translate_names as tn
 from translate_names import HERITAGE, MARKET, PLACE, TITLE, VENUE
@@ -243,11 +245,127 @@ class StoredFilesTest(unittest.TestCase):
         cache = json.loads(text)
         self.assertEqual(tn.dump_translations(cache), text)
         for ko, e in cache.items():
-            self.assertIn(e["src"], ("glossary", "claude", "mt", "manual"), ko)
+            self.assertIn(e["src"], ("glossary", "claude", "mt", "manual", "review"), ko)
             self.assertTrue(e["en"] and not tn.has_hangul(e["en"]), ko)
 
     def test_overrides_file_reads(self):
         self.assertIsInstance(tn.load_json(tn.OVERRIDES, {}), dict)
+
+
+def write_final(daily, date, items):
+    d = daily / date
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "final.json").write_text(json.dumps({"date": date, "reviewedAt": date + "T09:00:00+09:00", "reviewer": "test",
+                                              "items": items}, ensure_ascii=False), encoding="utf-8")
+
+
+class ReviewLayerTest(unittest.TestCase):
+    """daily/*/final.json (바깥 검토 도구가 올린 것): 덮어쓰기 다음, 캐시 앞."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.daily = Path(self.tmp.name) / "daily"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_later_date_wins_and_only_valid_statuses(self):
+        write_final(self.daily, "2026-11-29", [{"ko": "가", "en": "Old", "status": "fixed"}, {"ko": "나", "en": "Na", "status": "ok"}])
+        write_final(self.daily, "2026-11-30", [{"ko": "가", "en": "New", "status": "fixed"}, {"ko": "다", "en": "Da", "status": "added"},
+                                               {"ko": "라", "en": "Ra", "status": "rejected"}, {"ko": "마", "en": "", "status": "ok"}])
+        (self.daily / "2026-11-28").mkdir()
+        (self.daily / "2026-11-28" / "final.json").write_text("{깨진", encoding="utf-8")  # 깨진 파일은 건너뛴다
+        (self.daily / "notes").mkdir()
+        self.assertEqual({"가": "New", "나": "Na", "다": "Da"}, tn.load_reviews(self.daily))
+        self.assertEqual({}, tn.load_reviews(Path(self.tmp.name) / "없음"))
+
+    def test_precedence_override_then_review_then_cache(self):
+        cache = {"남대문시장": {"en": "Cached", "src": "claude", "gv": G.version},
+                 "동대문시장": {"en": "Cached D", "src": "claude", "gv": G.version}}
+        r = tn.Resolver(G, cache, {"남대문시장": "Override"}, None, {"남대문시장": "Reviewed", "동대문시장": "Reviewed D",
+                                                                     "백자 철화매죽문 항아리": "White Porcelain Jar with Plum and Bamboo Design in Underglaze Iron"})
+        self.assertEqual("Override", r.english("남대문시장", MARKET))
+        self.assertEqual("Reviewed D", r.english("동대문시장", MARKET))
+        self.assertEqual("White Porcelain Jar with Plum and Bamboo Design in Underglaze Iron", r.english("백자 철화매죽문 항아리", HERITAGE))
+        self.assertEqual({}, r.added)
+        self.assertEqual([], r.misses)
+
+    def test_fold_into_cache_as_review_and_survives_glossary_version(self):
+        cache = {"가": {"en": "Ga", "src": "mt", "gv": 1}, "나": {"en": "Na", "src": "review", "gv": 1}}
+        n = tn.fold_reviews(cache, {"가": "Ga Fixed", "나": "Na", "다": "Da"}, G.version)
+        self.assertEqual(2, n)  # 나 는 이미 같다
+        self.assertEqual({"en": "Ga Fixed", "src": "review", "gv": G.version}, cache["가"])
+        self.assertEqual("review", cache["다"]["src"])
+        r = tn.Resolver(G, {"남대문시장": {"en": "Reviewed", "src": "review", "gv": G.version - 1}}, {})
+        self.assertEqual("Reviewed", r.english("남대문시장", MARKET))  # 사람 출처처럼 용어집이 바뀌어도 남는다
+
+
+class DailyRawTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.daily = Path(self.tmp.name) / "daily"
+        self.feed = {
+            "version": 1,
+            "venues": [{"id": "v1", "name": "국립중앙박물관", "sido": "서울"}, {"id": "v2", "name": "새박물관", "sido": "부산"}],
+            "places": [],
+            "heritage": [{"id": "h1", "name": "백자 철화매죽문 항아리", "kind": "국보", "placeId": ""}],
+            "exhibitions": [{"id": "e1", "title": "함께 달린 시간", "venueId": "v2", "start": "2026-12-01", "end": "2027-02-28", "kind": "기획"},
+                            {"id": "e2", "title": "판소리", "venueId": "v1"}],
+        }
+        self.programs = {"programs": [{"id": "p1", "title": "함께 달린 시간", "place": "강릉향교", "kind": "체험", "sido": "강원"}]}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_once(self, cache, mt=None):
+        r = tn.Resolver(G, cache, {}, mt)
+        tn.annotate(r, self.feed, self.programs, None)
+        return r, tn.daily_items(r, self.feed, self.programs, None)
+
+    def test_only_new_and_pending_with_where_and_context(self):
+        cache = {"국립중앙박물관": {"en": "National Museum of Korea", "src": "claude", "gv": G.version},
+                 "판소리": {"en": "Pansori", "src": "glossary", "gv": G.version}}
+        r, items = self.run_once(cache, FakeMt({"함께 달린 시간": "Time we ran together"}))
+        by = {it["ko"]: it for it in items}
+        self.assertNotIn("국립중앙박물관", by)  # 캐시에서 온 것은 검토 대상이 아니다
+        self.assertNotIn("판소리", by)
+        self.assertEqual({"en": "Time We Ran Together", "src": "mt", "kind": "title"},
+                         {k: by["함께 달린 시간"][k] for k in ("en", "src", "kind")})
+        self.assertEqual([{"file": "feed.json", "id": "e1", "field": "titleEn"}, {"file": "programs.json", "id": "p1", "field": "titleEn"}],
+                         by["함께 달린 시간"]["where"])
+        self.assertEqual({"venue": "새박물관", "sido": "부산", "exhibitionKind": "기획", "period": "2026-12-01 ~ 2027-02-28"},
+                         {k: v for k, v in by["함께 달린 시간"]["context"].items() if k != "venueEn"})
+        self.assertEqual("glossary", by["강릉향교"]["src"])
+        self.assertEqual("Gangneung Hyanggyo", by["강릉향교"]["en"])
+        self.assertEqual({"en": None, "src": "none", "kind": "heritage"}, {k: by["백자 철화매죽문 항아리"][k] for k in ("en", "src", "kind")})
+        self.assertEqual("국보", by["백자 철화매죽문 항아리"]["context"]["designation"])
+
+    def test_write_raw_empty_and_merge_same_day(self):
+        now = tn.datetime(2026, 11, 29, 18, 30, tzinfo=tn.timezone.utc)  # 한국 시간 11-30 03:30
+        p = tn.write_daily_raw([], G.version, daily_dir=self.daily, now=now)
+        self.assertEqual(self.daily / "2026-11-30" / "raw.json", p)
+        doc = json.loads(p.read_text(encoding="utf-8"))
+        self.assertEqual({"date": "2026-11-30", "generatedAt": "2026-11-30T03:30:00+09:00", "glossaryVersion": G.version, "items": []}, doc)
+        a = {"ko": "가", "en": None, "src": "none", "kind": "title", "where": [{"file": "feed.json", "id": "e1", "field": "titleEn"}], "context": {}}
+        tn.write_daily_raw([a], G.version, daily_dir=self.daily, now=now)
+        b = {"ko": "가", "en": "Ga", "src": "mt", "kind": "title", "where": [{"file": "programs.json", "id": "p1", "field": "titleEn"}], "context": {}}
+        c = {"ko": "나", "en": "Na", "src": "glossary", "kind": "venue", "where": [], "context": {}}
+        tn.write_daily_raw([b, c], G.version, daily_dir=self.daily, now=now)
+        items = json.loads(p.read_text(encoding="utf-8"))["items"]
+        self.assertEqual(["가", "나"], [it["ko"] for it in items])
+        self.assertEqual(("Ga", "mt"), (items[0]["en"], items[0]["src"]))
+        self.assertEqual(2, len(items[0]["where"]))
+
+    def test_reviewed_names_are_not_raw_again(self):
+        r = tn.Resolver(G, {}, {}, None, {"백자 철화매죽문 항아리": "White Porcelain Jar", "강릉향교": "Gangneung Hyanggyo",
+                                         "새박물관": "New Museum", "함께 달린 시간": "Time We Ran Together"})
+        tn.annotate(r, self.feed, self.programs, None)
+        kos = [it["ko"] for it in tn.daily_items(r, self.feed, self.programs, None)]
+        self.assertEqual(["국립중앙박물관", "판소리"], sorted(kos))  # 이 시험의 빈 캐시에서 용어집으로 새로 만든 것만
+
+    def test_kst_date(self):
+        self.assertEqual("2026-11-30", tn.kst_today(tn.datetime(2026, 11, 29, 15, 0, tzinfo=tn.timezone.utc)))
+        self.assertEqual("2026-11-29", tn.kst_today(tn.datetime(2026, 11, 29, 14, 59, tzinfo=tn.timezone.utc)))
 
 
 if __name__ == "__main__":

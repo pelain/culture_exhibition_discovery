@@ -10,22 +10,27 @@
 
 이름 하나를 영어로 만드는 순서 (앞에서 정해지면 끝):
   1. tools/names/overrides_en.json  사람이 고친 것. 늘 이긴다.
-  2. tools/names/translations_en.json  번역 캐시. src 가 glossary·mt 인 것은 용어집 버전(gv)이 같을 때만 쓴다.
-     src 가 claude·manual 인 것(사람 수준으로 다듬은 것)은 용어집이 바뀌어도 그대로 쓴다.
-  3. 용어집(tools/names/glossary.json) + 갈래별 규칙 + 로마자 표기 (src "glossary")
-  4. 기계 번역 (src "mt"): 용어집 말을 영어로 바꿔 넣은 글을 번역하고, 그 영어가 결과에 남았는지 확인한다.
+  2. tools/names/daily/*/final.json  날마다 바깥 검토 도구가 고쳐 올린 것 (날짜가 늦은 것이 이긴다, src "review").
+     tools/names/REVIEW_GUIDE.md 참고. 읽을 때 translations_en.json 에도 src "review" 로 옮겨 적는다.
+  3. tools/names/translations_en.json  번역 캐시. src 가 glossary·mt 인 것은 용어집 버전(gv)이 같을 때만 쓴다.
+     src 가 claude·manual·review 인 것(사람 수준으로 다듬은 것)은 용어집이 바뀌어도 그대로 쓴다.
+  4. 용어집(tools/names/glossary.json) + 갈래별 규칙 + 로마자 표기 (src "glossary")
+  5. 기계 번역 (src "mt"): 용어집 말을 영어로 바꿔 넣은 글을 번역하고, 그 영어가 결과에 남았는지 확인한다.
      남지 않았으면 나머지 조각만 따로 번역해 잇는다. 모델은 facebook/m2m100_418M (MIT 라이선스) 을
      Hugging Face 에서 내려받아 CPU 로 돌린다 (tools/requirements-translate.txt). 패키지가 없으면 이 단계는 건너뛴다.
      국보·보물 이름은 기계 번역하지 않는다 (작은 공개 모델은 유물 이름을 엉뚱하게 옮긴다. 새 지정은 드물어
      사람이나 Claude 가 --pending 목록을 보고 translations_en.json 에 채운다). 전시·프로그램 제목과 장소 이름만 맡긴다.
-  5. 그래도 안 되면 영어 이름 없음 (앱은 한국어만 보여 준다). 캐시에 남기지 않아 다음 실행에서 다시 해 본다.
+  6. 그래도 안 되면 영어 이름 없음 (앱은 한국어만 보여 준다). 캐시에 남기지 않아 다음 실행에서 다시 해 본다.
 
 새로 만든 것은 translations_en.json 에 더한다 (키 순서 정렬, 한 줄에 한 이름, diff 가 깔끔하도록).
+--daily-raw 를 주면 이번 실행에서 새로 만든 영어 이름(src mt·glossary)과 아직 영어가 없는 이름을
+tools/names/daily/YYYY-MM-DD/raw.json (한국 시간 날짜) 에 적는다. 바깥 검토 도구가 이것을 보고 final.json 을 올린다.
 표준 라이브러리만으로 돈다 (기계 번역 단계만 transformers·torch 가 필요하다).
 
   python3 tools/translate_names.py --feed-dir feed            # feed/ 의 세 파일에 영어 이름을 붙인다
   python3 tools/translate_names.py --feed-dir public --mt off  # 기계 번역 없이 (캐시·용어집·로마자만)
   python3 tools/translate_names.py --pending feed > todo.tsv   # 아직 영어가 없는 이름 목록 (갈래, 이름, 섞은 글)
+  python3 tools/translate_names.py --feed-dir public --daily-raw  # 매일 실행: 검토할 이름을 daily/오늘/raw.json 에
 """
 from __future__ import annotations
 
@@ -36,6 +41,7 @@ import re
 import sys
 import time
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Callable, Iterable
 
@@ -44,13 +50,18 @@ NAMES_DIR = HERE / "names"
 GLOSSARY = NAMES_DIR / "glossary.json"
 TRANSLATIONS = NAMES_DIR / "translations_en.json"
 OVERRIDES = NAMES_DIR / "overrides_en.json"
+#: 날마다 검토할 이름(raw.json)과 검토 결과(final.json). tools/names/REVIEW_GUIDE.md
+DAILY_DIR = NAMES_DIR / "daily"
+KST = timezone(timedelta(hours=9))
+REVIEW_STATUSES = ("ok", "fixed", "added")
+_DATE_DIR = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 #: 기계 번역 모델 (MIT). 판(revision)을 고정해 같은 입력이면 같은 결과가 나오게 한다.
 MT_MODEL = "facebook/m2m100_418M"
 MT_REVISION = "55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636"
 
 #: 사람이 다듬은 출처. 용어집 버전이 바뀌어도 캐시를 그대로 쓴다.
-HUMAN_SOURCES = ("claude", "manual")
+HUMAN_SOURCES = ("claude", "manual", "review")
 
 #: 기계 번역에 맡기는 갈래 (국보·보물은 빼고, 시장은 늘 용어집·로마자로 된다).
 MT_KINDS = ("title", "venue", "place")
@@ -824,15 +835,50 @@ def write_atomic(path: Path, text: str) -> None:
     os.replace(tmp, path)
 
 
+def load_reviews(daily_dir: Path = DAILY_DIR) -> dict[str, str]:
+    """daily/YYYY-MM-DD/final.json 을 모두 읽어 한국어 → 영어. 날짜가 늦은 것이 이긴다.
+    status 가 ok·fixed·added 이고 en 이 있는 항목만 쓴다. 깨진 파일은 알리고 건너뛴다 (피드 만들기를 막지 않는다)."""
+    out: dict[str, str] = {}
+    if not daily_dir.is_dir():
+        return out
+    for d in sorted(p for p in daily_dir.iterdir() if p.is_dir() and _DATE_DIR.match(p.name)):
+        f = d / "final.json"
+        if not f.is_file():
+            continue
+        try:
+            items = json.loads(f.read_text(encoding="utf-8"))["items"]
+            for it in items:
+                ko, en = (it.get("ko") or "").strip(), (it.get("en") or "").strip()
+                if ko and en and it.get("status") in REVIEW_STATUSES:
+                    out[ko] = en
+        except (ValueError, KeyError, TypeError, AttributeError) as e:
+            log(f"검토 결과 {f} 를 읽지 못해 건너뛴다: {e!r}")
+    return out
+
+
+def fold_reviews(cache: dict[str, dict], reviews: dict[str, str], gv: int) -> int:
+    """검토 결과를 번역 캐시에 src "review" 로 옮겨 적는다 (캐시가 이름의 단일 이력이 되도록). 바뀐 수."""
+    n = 0
+    for ko, en in reviews.items():
+        e = cache.get(ko)
+        if not e or e.get("en") != en or e.get("src") != "review":
+            cache[ko] = {"en": en, "src": "review", "gv": gv}
+            n += 1
+    return n
+
+
 @dataclass
 class Resolver:
-    """이름 → 영어. 덮어쓰기 → 캐시 → 용어집·규칙 → 기계 번역 순."""
+    """이름 → 영어. 덮어쓰기 → 검토 결과(final.json) → 캐시 → 용어집·규칙 → 기계 번역 순."""
     glossary: Glossary
     cache: dict[str, dict]
     overrides: dict[str, str]
     mt: MachineTranslator | None = None
+    reviews: dict[str, str] = field(default_factory=dict)
     added: dict[str, int] = field(default_factory=dict)
     misses: list[tuple[str, str]] = field(default_factory=list)
+    #: 이번 실행에서 새로 만든 이름 → src (daily raw.json 에 적는다)
+    new: dict[str, str] = field(default_factory=dict)
 
     def __post_init__(self):
         self.names = EnglishName(self.glossary)
@@ -850,7 +896,7 @@ class Resolver:
             return None
         if ko in self._memo:
             return self._memo[ko]
-        en = self.overrides.get(ko) or self.cached(ko)
+        en = self.overrides.get(ko) or self.reviews.get(ko) or self.cached(ko)
         if en is None:
             local = self.names.local(ko, kind)
             src = "glossary"
@@ -861,6 +907,7 @@ class Resolver:
             if en:
                 self.cache[ko] = {"en": en, "src": src, "gv": self.glossary.version}
                 self.added[src] = self.added.get(src, 0) + 1
+                self.new[ko] = src
             else:
                 self.misses.append((kind, ko))
         self._memo[ko] = en or None
@@ -916,6 +963,105 @@ def collect(feed: dict | None, programs: dict | None, markets: dict | None) -> l
 FEED_FILES = ("feed.json", "programs.json", "markets.json")
 
 
+# ---------------------------------------------------------------------------
+# 날마다 검토할 이름 (tools/names/daily/YYYY-MM-DD/raw.json)
+# ---------------------------------------------------------------------------
+
+def _ctx(**kw) -> dict:
+    """빈 값은 뺀다."""
+    return {k: v for k, v in kw.items() if v not in (None, "", [], {})}
+
+
+def locations(feed: dict | None, programs: dict | None, markets: dict | None) -> list[tuple[str, str, dict]]:
+    """(갈래, 이름, {file, id, field, context}) 목록. [annotate] 와 같은 순서. 검토하는 쪽이 이름의 뜻을 알도록 둘레 값을 붙인다."""
+    out: list[tuple[str, str, dict]] = []
+    feed = feed or {}
+    venues = {v.get("id"): v for v in feed.get("venues", [])}
+    places = {p.get("id"): p for p in feed.get("places", [])}
+
+    def at(file, obj, fld, ctx):
+        return {"file": file, "id": obj.get("id", ""), "field": fld, "context": ctx}
+
+    for v in feed.get("venues", []):
+        out.append((VENUE, v.get("name", ""), at("feed.json", v, "nameEn", _ctx(sido=v.get("sido"), address=v.get("address")))))
+    for p in feed.get("places", []):
+        ven = venues.get(p.get("venueId")) or {}
+        out.append((VENUE if p.get("venueId") else PLACE, p.get("name", ""),
+                    at("feed.json", p, "nameEn", _ctx(sido=p.get("sido"), venue=ven.get("name")))))
+    for h in feed.get("heritage", []):
+        pl = places.get(h.get("placeId")) or {}
+        out.append((HERITAGE, h.get("name", ""), at("feed.json", h, "nameEn", _ctx(
+            designation=h.get("kind"), place=pl.get("name"), placeEn=pl.get("nameEn"), sido=pl.get("sido")))))
+    for m in (markets or {}).get("markets", []):
+        out.append((MARKET, m.get("name", ""), at("markets.json", m, "nameEn", _ctx(type=m.get("type"), sido=m.get("sido"), address=m.get("address")))))
+    for e in feed.get("exhibitions", []):
+        ven = venues.get(e.get("venueId")) or {}
+        out.append((TITLE, e.get("title", ""), at("feed.json", e, "titleEn", _ctx(
+            venue=ven.get("name"), venueEn=ven.get("nameEn"), sido=ven.get("sido"), place=e.get("place"),
+            exhibitionKind=e.get("kind"), period=" ~ ".join(x for x in (e.get("start"), e.get("end")) if x)))))
+    for p in (programs or {}).get("programs", []):
+        base = _ctx(sido=p.get("sido"), gugun=p.get("gugun"), programKind=p.get("kind"))
+        out.append((VENUE, p.get("place", ""), at("programs.json", p, "placeEn", dict(base, program=p.get("title", "")))))
+        out.append((TITLE, p.get("title", ""), at("programs.json", p, "titleEn", _ctx(**base, place=p.get("place"), placeEn=p.get("placeEn"),
+                                                                                 period=" ~ ".join(x for x in (p.get("start"), p.get("end")) if x)))))
+    return out
+
+
+def daily_items(r: Resolver, feed: dict | None, programs: dict | None, markets: dict | None) -> list[dict]:
+    """이번 실행에서 새로 만든 영어 이름(src mt·glossary)과 아직 영어가 없는 이름 (src "none")."""
+    pending = {ko for _, ko in r.misses}
+    items: dict[str, dict] = {}
+    for kind, ko, loc in locations(feed, programs, markets):
+        ko = ko.strip()
+        if not ko or (ko not in r.new and ko not in pending):
+            continue
+        it = items.get(ko)
+        if it is None:
+            src = r.new.get(ko, "none")
+            en = r.cache.get(ko, {}).get("en") if src != "none" else None
+            it = items[ko] = {"ko": ko, "en": en or None, "src": src if en else "none", "kind": kind, "where": [], "context": loc["context"]}
+        it["where"].append({"file": loc["file"], "id": loc["id"], "field": loc["field"]})
+    return list(items.values())
+
+
+def kst_today(now: datetime | None = None) -> str:
+    return (now or datetime.now(timezone.utc)).astimezone(KST).strftime("%Y-%m-%d")
+
+
+def dump_daily(doc: dict) -> str:
+    """항목마다 한 덩어리로, 사람이 읽기 쉽게."""
+    return json.dumps(doc, ensure_ascii=False, indent=1) + "\n"
+
+
+def write_daily_raw(items: list[dict], glossary_version: int, date: str | None = None, daily_dir: Path = DAILY_DIR,
+                    now: datetime | None = None) -> Path:
+    """daily/<date>/raw.json 을 쓴다. 새 이름이 없어도 빈 items 로 쓴다 (실행이 있었다는 표시).
+    같은 날 다시 돌면 앞 실행의 항목을 남기고 새 항목을 더한다 (같은 이름은 where 를 합치고, 영어가 새로 생겼으면 바꾼다)."""
+    now = now or datetime.now(timezone.utc)
+    date = date or kst_today(now)
+    path = daily_dir / date / "raw.json"
+    merged: dict[str, dict] = {}
+    old = load_json(path, None)
+    if isinstance(old, dict):
+        for it in old.get("items", []):
+            merged[it["ko"]] = it
+    for it in items:
+        prev = merged.get(it["ko"])
+        if prev is None:
+            merged[it["ko"]] = it
+            continue
+        if it.get("en") and not prev.get("en"):
+            prev["en"], prev["src"] = it["en"], it["src"]
+        for w in it["where"]:
+            if w not in prev["where"]:
+                prev["where"].append(w)
+    doc = {"date": date, "generatedAt": now.astimezone(KST).isoformat(timespec="seconds"), "glossaryVersion": glossary_version,
+           "items": list(merged.values())}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write_atomic(path, dump_daily(doc))
+    return path
+
+
 def lazy_mt(mt_mode: str):
     """기계 번역이 실제로 필요할 때만 모델을 읽는다 (새 이름이 모두 용어집으로 되면 모델을 읽지 않는다)."""
     holder: dict = {}
@@ -936,11 +1082,13 @@ def annotate_dicts(feed: dict | None, programs: dict | None, markets: dict | Non
     glossary = Glossary.load()
     cache = load_json(TRANSLATIONS, {})
     overrides = {k: v for k, v in load_json(OVERRIDES, {}).items() if not k.startswith("_") and v}
+    reviews = load_reviews()
+    folded = fold_reviews(cache, reviews, glossary.version)
     mt = lazy_mt(mt_mode) if mt_mode != "off" else None
-    r = Resolver(glossary, cache, overrides, mt)
+    r = Resolver(glossary, cache, overrides, mt, reviews)
     t0 = time.time()
     annotate(r, feed, programs, markets)
-    if save and r.added:
+    if save and (r.added or folded):
         write_atomic(TRANSLATIONS, dump_translations(r.cache))
     model = getattr(mt, "holder", {}).get("mt") if mt else None
     speed = f", 기계 번역 {model.calls}회 {model.seconds:.1f}초" if model else ""
@@ -954,10 +1102,12 @@ def main() -> None:
     ap.add_argument("--mt", choices=("auto", "on", "off"), default="auto", help="기계 번역: auto 는 패키지가 있으면 쓴다")
     ap.add_argument("--pending", metavar="DIR", action="append", default=[], help="영어가 아직 없는 이름을 TSV 로 출력하고 끝낸다")
     ap.add_argument("--dry-run", action="store_true", help="피드와 캐시를 쓰지 않는다")
+    ap.add_argument("--daily-raw", action="store_true", help="검토할 이름을 tools/names/daily/YYYY-MM-DD/raw.json 에 적는다 (매일 실행용)")
+    ap.add_argument("--date", help="--daily-raw 의 날짜 (기본: 오늘, 한국 시간)")
     args = ap.parse_args()
 
     if args.pending:
-        r = Resolver(Glossary.load(), load_json(TRANSLATIONS, {}), load_json(OVERRIDES, {}))
+        r = Resolver(Glossary.load(), load_json(TRANSLATIONS, {}), load_json(OVERRIDES, {}), reviews=load_reviews())
         seen = set()
         for d in args.pending:
             docs = [load_json(Path(d) / f, None) for f in FEED_FILES]
@@ -965,7 +1115,7 @@ def main() -> None:
                 if ko in seen or not has_hangul(ko):
                     continue
                 seen.add(ko)
-                if r.overrides.get(ko) or r.cached(ko):
+                if r.overrides.get(ko) or r.reviews.get(ko) or r.cached(ko):
                     continue
                 local = r.names.local(ko, kind)
                 if local.needs_mt or not local.en:
@@ -980,19 +1130,30 @@ def main() -> None:
     glossary = Glossary.load()
     cache = load_json(TRANSLATIONS, {})
     overrides = {k: v for k, v in load_json(OVERRIDES, {}).items() if not k.startswith("_") and v}
+    reviews = load_reviews()
+    folded = fold_reviews(cache, reviews, glossary.version)
+    if reviews:
+        log(f"검토 결과 {len(reviews)}건 (캐시에 새로 옮긴 것 {folded}건)")
     mt = lazy_mt(args.mt) if args.mt != "off" else None
-    r = Resolver(glossary, cache, overrides, mt)
+    r = Resolver(glossary, cache, overrides, mt, reviews)
     t0 = time.time()
+    raw_items: list[dict] = []
     for d, docs in docs_by_dir:
         annotate(r, *docs)
+        if args.daily_raw:
+            seen = {it["ko"] for it in raw_items}
+            raw_items += [it for it in daily_items(r, *docs) if it["ko"] not in seen]
         if args.dry_run:
             continue
         for name, doc in zip(FEED_FILES, docs):
             if doc is not None:
                 # build_feed.py 와 같은 모양 (한 줄, 공백 없음)
                 write_atomic(d / name, json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
-    if r.added and not args.dry_run:
+    if (r.added or folded) and not args.dry_run:
         write_atomic(TRANSLATIONS, dump_translations(r.cache))
+    if args.daily_raw and not args.dry_run:
+        path = write_daily_raw(raw_items, glossary.version, args.date)
+        log(f"검토할 이름 {len(raw_items)}건 → {path}")
     model = mt.holder.get("mt") if mt else None  # type: ignore[union-attr]
     speed = f", 기계 번역 {model.calls}회 {model.seconds:.1f}초 (평균 {model.seconds / max(model.calls, 1):.2f}초)" if model else ""
     misses = sorted(set(r.misses))

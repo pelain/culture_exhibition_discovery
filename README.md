@@ -10,3 +10,5 @@ GitHub Pages 로 공개하는 것:
 피드 만들기(`build feed`)가 실패하면 그 자리에서 실행이 실패로 끝나고 배포하지 않는다. 라이브에는 어제 만든 피드가 그대로 남는다. (예전에는 실패해도 배포해서, 저장소 `site/` 의 2026-11-16 사본이 라이브 피드를 그 날짜로 되돌렸다.)
 
 공공데이터포털 키는 저장소 Settings → Secrets and variables → Actions 의 `DATA_GO_KR_KEY` 에 둔다 (코드에 넣지 않는다).
+
+영어 이름: 피드를 만든 뒤 `tools/translate_names.py` 가 `titleEn`·`nameEn`·`placeEn` 을 붙인다. 매일 실행은 그날 새로 만든 영어 이름과 아직 영어가 없는 이름을 `tools/names/daily/YYYY-MM-DD/raw.json` 에 적어 커밋하고, 바깥 검토 도구가 같은 폴더에 `final.json` 을 올리면 push 실행이 라이브 피드에 바로 반영한다. 절차와 규칙은 [`tools/names/REVIEW_GUIDE.md`](tools/names/REVIEW_GUIDE.md), 확인기는 `python3 tools/check_names_final.py YYYY-MM-DD`. 사람이 영구히 고칠 이름은 `tools/names/overrides_en.json` 에 넣는다.
