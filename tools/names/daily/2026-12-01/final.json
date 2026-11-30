@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-01",
+ "reviewedAt": "2026-12-01T06:33:22+09:00",
+ "reviewer": "pickle-names-review",
+ "items": [
+  {
+   "ko": "세종문화회관 세종S씨어터",
+   "en": "Sejong Center for the Performing Arts, S Theater",
+   "status": "fixed",
+   "note": "기계 번역이 '세종'을 Council of Ministers(국무회의)로 오역. 피드의 다른 세종문화회관 표기('…, Grand Theater')에 맞춤"
+  },
+  {
+   "ko": "민요삼천리",
+   "en": "Minyo Samcheonri (Folk Songs from Every Corner of Korea)",
+   "status": "fixed",
+   "note": "기계 번역이 '민요'만 옮기고 '삼천리'를 빠뜨림. 작품 영문 표기 Minyo Samcheonri 에 뜻풀이를 병기"
+  },
+  {
+   "ko": "성연영 열 번째 해금 독주회: 연영演英; 꽃을 피우다",
+   "en": "Seong Yeon-yeong's 10th Haegeum Recital: Yeonyeong, Blossoming",
+   "status": "fixed",
+   "note": "독주회를 Exhibition(전시)으로, 연영演英을 'Exhibition English'로, 꽃을 피우다를 Flowing으로 오역. 한자 표기·반괄호 제거"
+  },
+  {
+   "ko": "김빛나 작곡·아쟁발표회 Meta-message Ⅲ <시간이력지도 TIME GRAPH>",
+   "en": "Kim Bitna's Composition and Ajaeng Recital: Meta-message III, Time Graph",
+   "status": "fixed",
+   "note": "작곡가 김빛나와 '발표회'가 빠졌고 '시간이력지도'가 The Time Graph 로만 남음. 원문의 영어 표기 TIME GRAPH 를 제목식으로"
+  }
+ ]
+}
