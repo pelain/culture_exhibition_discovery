@@ -43,7 +43,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
+          # push 실행은 pip 을 쓰지 않는다. pip 캐시를 켜 두면 끝의 캐시 저장 단계가 실패해 실행 전체가 실패로 보인다.
+          cache: ${{ github.event_name != 'push' && 'pip' || '' }}
           cache-dependency-path: tools/requirements-translate.txt
       # 내려받은 원본(전시 상세, 좌표)을 다음 실행에서 다시 쓴다. 출처 서버에 보내는 요청이 줄어든다.
       - uses: actions/cache@v4

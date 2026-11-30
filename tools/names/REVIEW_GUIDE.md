@@ -214,6 +214,7 @@ git push -q origin HEAD:main || { git pull -q --rebase origin main && git push -
 
 - 강제 push(`--force`)는 절대 하지 않는다. 거절되면 `git pull --rebase` 후 다시 push 한다 (워크플로의 자동 커밋과 겹칠 수 있다).
 - 날짜마다 커밋을 따로 만든다.
+- 커밋 메시지에 `[skip ci]`, `[ci skip]`, `[no ci]`, `[skip actions]` 같은 말을 넣지 않는다 (본문 어디에 있어도 push 실행이 돌지 않아 라이브에 반영되지 않는다).
 
 ### 권한
 
