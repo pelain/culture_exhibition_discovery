@@ -4,31 +4,34 @@
 #  - 공공데이터포털 키는 Settings → Secrets and variables → Actions 에 DATA_GO_KR_KEY 로 넣는다 (없어도 돌지만 전시 수가 줄어든다).
 #  - 피드 만들기(build feed)가 실패하면 배포하지 않고 실행을 실패로 끝낸다. 라이브에는 어제 만든 피드가 그대로 남는다.
 #    (예전에는 실패해도 배포해서, 저장소 site/ 의 오래된 사본(2026-11-16)이 라이브 피드를 그 날짜로 되돌렸다)
-#  - 영어 이름: 피드를 만든 뒤 tools/translate_names.py 가 titleEn·nameEn·placeEn 을 붙인다 (사람이 고친 것 → 검토 결과 → 캐시 → 용어집·로마자 →
-#    새 이름만 기계 번역). 새로 만든 영어 이름은 tools/names/translations_en.json 에 더해 main 에 커밋한다.
-#    번역 단계가 실패해도 피드는 (영어 없이) 그대로 나간다. 번역 모델(facebook/m2m100_418M)은 actions/cache 에 둔다.
-#  - 영어 이름 검토: 매일 실행은 그날 새로 만든 영어 이름과 아직 영어가 없는 이름을 tools/names/daily/YYYY-MM-DD/raw.json 에 적어
-#    캐시와 함께 커밋한다. 바깥 검토 도구가 tools/names/daily/YYYY-MM-DD/final.json 을 main 에 push 하면 (tools/names/REVIEW_GUIDE.md)
-#    push 실행이 라이브 피드에 영어 이름을 다시 붙여(기계 번역 없이, 검토 결과 우선) 바로 내보낸다. 앱은 고칠 것이 없다.
+#  - 언제 피드를 새로 만드나 (mode 단계):
+#      schedule(03:10 KST)·수동 실행 → 늘 새로 만든다.
+#      push → 라이브 feed.json 의 generatedAt 이 오늘(KST)이 아니면 새로 만든다 (GitHub 가 예약 실행을 건너뛰거나 늦게 돌려도
+#             매일 아침 Claude 예약 작업의 push 가 그날 피드를 만들게 한다). 오늘 것이면 라이브 피드에 영어 이름만 다시 붙여 낸다.
+#  - 영어 이름: tools/translate_names.py 가 titleEn·nameEn·placeEn 을 붙인다 (overrides_en.json → translations_en.json 캐시 →
+#    용어집·로마자). 기계 번역은 없다. 그래도 영어가 없는 이름은 tools/names/pending_en.json 에 적어 커밋하고,
+#    매일 Claude 예약 작업이 번역해 translations_en.json 에 더해 push 한다 (tools/names/TRANSLATE_ROUTINE.md).
+#    영어 이름 단계가 실패해도 피드는 (영어 없이) 그대로 나간다.
 #  - 되풀이 막기: 워크플로가 만드는 자동 커밋은 GITHUB_TOKEN 으로 push 하므로 새 실행을 부르지 않는다 (GitHub 규칙).
-#    커밋 메시지에도 [skip ci] 를 붙여 둔다. push 실행은 진행 중인 매일 실행을 취소하지 않고 끝날 때까지 기다린다.
+#    커밋 메시지에도 [skip ci] 를 붙여 둔다. push 실행이 피드를 새로 만든 뒤의 자동 커밋도 마찬가지다.
+#    push 실행은 진행 중인 매일 실행을 취소하지 않고 끝날 때까지 기다린다.
 name: feed
 
 on:
   schedule:
-    - cron: "10 18 * * *" # 매일 03:10 KST (앱의 새벽 자동 받기보다 먼저)
+    - cron: "10 18 * * *" # 매일 03:10 KST (앱의 새벽 자동 받기보다 먼저). GitHub 가 건너뛰면 아침 예약 작업의 push 가 대신한다.
   workflow_dispatch:
   push:
     branches: [main]
 
 permissions:
-  contents: write # 영어 이름 캐시(tools/names/translations_en.json)를 커밋한다
+  contents: write # 영어 이름 캐시·영어 없는 이름 목록(tools/names/)을 커밋한다
   pages: write
   id-token: write
 
 concurrency:
   group: feed
-  # 매일·수동 실행은 앞의 실행을 취소한다. push 실행(검토 결과·페이지)은 진행 중인 매일 실행을 취소하지 않고 기다린다
+  # 매일·수동 실행은 앞의 실행을 취소한다. push 실행은 진행 중인 실행을 취소하지 않고 기다린다
   # (취소하면 그날 새로 만든 피드가 배포되지 않는다).
   cancel-in-progress: ${{ github.event_name != 'push' }}
 
@@ -43,9 +46,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          # push 실행은 pip 을 쓰지 않는다. pip 캐시를 켜 두면 끝의 캐시 저장 단계가 실패해 실행 전체가 실패로 보인다.
-          cache: ${{ github.event_name != 'push' && 'pip' || '' }}
-          cache-dependency-path: tools/requirements-translate.txt
       # 내려받은 원본(전시 상세, 좌표)을 다음 실행에서 다시 쓴다. 출처 서버에 보내는 요청이 줄어든다.
       - uses: actions/cache@v4
         with:
@@ -54,7 +54,7 @@ jobs:
           restore-keys: feed-cache-
       - run: cp -r site public
       # 지금 라이브에 있는 피드를 먼저 받아 둔다. 피드 만들기가 일부만 됐거나(프로그램·시장 수가 모자라 그 파일만 건너뛸 때),
-      # push 로 페이지만 올릴 때, 저장소 site/ 의 오래된 사본 대신 어제 라이브 피드가 그대로 나간다.
+      # push 로 영어 이름만 다시 붙일 때, 저장소 site/ 의 오래된 사본 대신 라이브 피드가 그대로 나간다.
       - name: keep live feed
         run: |
           for f in feed.json programs.json markets.json; do
@@ -67,47 +67,49 @@ jobs:
               echo "라이브 $f 를 받지 못해 저장소 사본을 쓴다"
             fi
           done
+      # 피드를 새로 만들지 정한다. push 실행도 라이브 피드가 오늘(KST) 만든 것이 아니면 새로 만든다.
+      - name: mode
+        id: mode
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os, sys
+          from datetime import datetime, timedelta, timezone
+          kst = timezone(timedelta(hours=9))
+          today = datetime.now(kst).date()
+          try:
+              gen = json.load(open("public/feed.json", encoding="utf-8")).get("generatedAt", "")
+              built = datetime.fromisoformat(gen).astimezone(kst).date()
+          except Exception as e:  # 읽지 못하면 새로 만든다
+              gen, built = f"? ({e!r})", None
+          full = os.environ["EVENT"] != "push" or built != today
+          print(f"event={os.environ['EVENT']} 라이브 generatedAt={gen} 오늘(KST)={today} → {'피드 새로 만들기' if full else '영어 이름만 다시 붙이기'}", file=sys.stderr)
+          print(f"full={'true' if full else 'false'}")
+          EOF
       - name: build feed
         id: build
-        # push 로 돌 때는 페이지만 바꾼 것이므로 피드를 새로 만들지 않는다.
-        if: github.event_name != 'push'
+        if: steps.mode.outputs.full == 'true'
         # 실패하면 여기서 멈춘다 (continue-on-error 없음). 아래 배포 단계는 건너뛴다.
         run: python3 tools/build_feed.py --out public --no-asset
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       # ---- 영어 이름 ----
-      - name: translation packages
-        if: github.event_name != 'push'
-        continue-on-error: true # 없으면 캐시·용어집·로마자만 쓴다
-        run: pip install -r tools/requirements-translate.txt
-      - name: translation model cache
-        if: github.event_name != 'push'
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/huggingface
-          key: hf-m2m100_418M-55c2e61
+      # 새로 만든 피드든 라이브 피드든 영어 이름을 (다시) 붙이고, 아직 영어가 없는 이름을 tools/names/pending_en.json 에 쓴다.
+      # 표준 라이브러리만 쓰므로 몇 초면 끝난다. push 로 올라온 번역(translations_en.json·overrides_en.json)이 바로 라이브에 나간다.
       - name: English names
-        if: github.event_name != 'push'
         continue-on-error: true # 실패하면 영어 이름 없이 (앱은 한국어만 보여 준다)
-        # --daily-raw: 새로 만든 영어 이름과 아직 없는 이름을 tools/names/daily/오늘(KST)/raw.json 에 (바깥 검토 도구가 본다)
-        run: python3 tools/translate_names.py --feed-dir public --daily-raw
-      # push 로 돌 때 (검토 결과 final.json·overrides_en.json 이 올라왔거나 페이지만 바뀌었을 때): 어제 라이브 피드에
-      # 영어 이름을 다시 붙인다. 기계 번역 없이 표준 라이브러리만 쓰므로 몇 초면 끝난다. 검토 결과가 바로 라이브에 나간다.
-      - name: apply reviewed English names
-        if: github.event_name == 'push'
-        continue-on-error: true # 실패해도 라이브 피드는 그대로 다시 나간다
-        run: python3 tools/translate_names.py --feed-dir public --mt off
-      - name: commit English name cache
+        run: python3 tools/translate_names.py --feed-dir public --write-pending
+      - name: commit English names
         continue-on-error: true
         # GITHUB_TOKEN 으로 push 한 커밋은 워크플로를 다시 부르지 않는다. [skip ci] 는 덧붙인 안전장치.
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add tools/names/translations_en.json
-          if [ -d tools/names/daily ]; then git add tools/names/daily; fi
-          if git diff --cached --quiet; then echo "새 영어 이름 없음"; exit 0; fi
-          if [ "${{ github.event_name }}" = "push" ]; then msg="영어 이름 검토 결과를 번역 캐시에 반영 (자동)"; else msg="영어 이름 번역 캐시·검토 목록 $(TZ=Asia/Seoul date +%F) (자동)"; fi
-          git commit -q -m "$msg [skip ci]"
+          git add tools/names/translations_en.json tools/names/pending_en.json
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          n=$(python3 -c "import json; print(json.load(open('tools/names/pending_en.json', encoding='utf-8'))['count'])" 2>/dev/null || echo "?")
+          git commit -q -m "영어 이름 캐시·번역할 이름 ${n}건 $(TZ=Asia/Seoul date +%F) (자동) [skip ci]"
           git pull -q --rebase origin main
           git push -q origin HEAD:main
       - uses: actions/upload-pages-artifact@v3

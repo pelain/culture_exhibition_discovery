@@ -1,8 +1,0 @@
-# tools/translate_names.py 의 기계 번역 단계에만 필요하다 (없으면 캐시·용어집·로마자만 쓴다).
-# 모델 facebook/m2m100_418M (MIT, 판 고정은 translate_names.MT_REVISION) 은 실행할 때 Hugging Face 에서 받는다 (약 1.9GB, git 에 넣지 않음).
-# GitHub Actions(리눅스)에서는 CUDA 없는 CPU 판 torch 를 받는다.
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.6.0+cpu ; sys_platform == "linux"
-torch==2.6.0 ; sys_platform != "linux"
-transformers==4.49.0
-sentencepiece==0.2.0
