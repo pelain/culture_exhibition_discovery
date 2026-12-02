@@ -749,8 +749,8 @@ def title_case(s: str) -> str:
         i = next((k for k, c in enumerate(w) if c.isalpha()), -1)
         if not first and w.lower() in _SMALL:
             r = w.lower()
-        elif i < 0:
-            r = w
+        elif i < 0 or any(c.isdigit() for c in w[:i]):
+            r = w  # 35th, 2nd 처럼 숫자로 시작하면 그대로 (35Th 가 되지 않게)
         else:
             r = w[:i] + w[i].upper() + w[i + 1:]
         first = w.endswith(":") or w.endswith("-") or w.endswith("—")
