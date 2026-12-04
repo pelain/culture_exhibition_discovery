@@ -1,6 +1,6 @@
 {
- "feedGeneratedAt": "2026-12-04T04:38:24+09:00",
- "count": 11,
+ "feedGeneratedAt": "2026-12-05T07:24:09+09:00",
+ "count": 12,
  "items": [
   {
    "ko": "[남원] 남원 어린이 청소년 창작 창극, 너의 이름을 불러주면",
@@ -18,25 +18,6 @@
     "programKind": "공연",
     "place": "남원국악전용공연장 청아원",
     "period": "2026-12-04 ~ 2026-12-05"
-   }
-  },
-  {
-   "ko": "[대전] 대전시립연정국악단 풍류마당, 수험생을 위한 힐링콘서트",
-   "kind": "title",
-   "where": [
-    {
-     "file": "programs.json",
-     "id": "k19ff7a6fe7",
-     "field": "titleEn"
-    }
-   ],
-   "context": {
-    "sido": "대전",
-    "gugun": "서구",
-    "programKind": "공연",
-    "place": "대전시립연정국악원 큰마당",
-    "placeEn": "Daejeon Municipal Yeonjeong Gugak Center Keunmadang",
-    "period": "2026-12-03 ~ 2026-12-04"
    }
   },
   {
@@ -74,6 +55,22 @@
     "place": "제주아트센터 대극장",
     "placeEn": "Jeju Art Center Daegeukjang",
     "period": "2026-12-04 ~ 2026-12-05"
+   }
+  },
+  {
+   "ko": "《청자골 색을 머금다》",
+   "kind": "title",
+   "where": [
+    {
+     "file": "feed.json",
+     "id": "culture-412064",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "venue": "한국민화뮤지엄",
+    "exhibitionKind": "기획전",
+    "period": "2026-12-01 ~ 2026-12-31"
    }
   },
   {
@@ -197,6 +194,20 @@
     "gugun": "성남시",
     "programKind": "공연",
     "program": "성남시립국악단 송년음악회, 기획연주회 조선팝 에볼루션 3"
+   }
+  },
+  {
+   "ko": "한국민화뮤지엄",
+   "kind": "venue",
+   "where": [
+    {
+     "file": "feed.json",
+     "id": "ve0a556c3",
+     "field": "nameEn"
+    }
+   ],
+   "context": {
+    "address": "전남광주통합특별시 강진군 대구면 청자촌길 61-5 한국민화뮤지엄"
    }
   }
  ]
