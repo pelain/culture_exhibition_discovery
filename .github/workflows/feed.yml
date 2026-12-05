@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry_1.outputs.page_url || steps.deploy_retry_2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -115,5 +115,30 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+      # ---- GitHub Pages 배포 (일시 오류 대비 재시도) ----
+      # Pages 서버 쪽 일시 오류("Deployment failed, try again later.")로 배포만 실패하는 일이 있다
+      # (2026-12-05 03:10 예약 실행: 데이터 빌드·아티팩트는 정상, 마지막 배포 단계에서만 실패).
+      # 그래서 배포를 최대 3번(첫 시도, 30초 뒤 1차 재시도, 60초 뒤 2차 재시도) 시도하고,
+      # 마지막 시도까지 실패하면 실행을 실패로 끝낸다 (앞의 두 시도는 continue-on-error 로 두어 바로 끝나지 않게 한다).
       - id: deploy
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+      - name: wait before deploy retry 1
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - id: deploy_retry_1
+        if: steps.deploy.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: wait before deploy retry 2
+        if: steps.deploy.outcome == 'failure' && steps.deploy_retry_1.outcome == 'failure'
+        run: sleep 60
+      - id: deploy_retry_2
+        if: steps.deploy.outcome == 'failure' && steps.deploy_retry_1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      # 재시도 단계가 건너뛰어진 경우까지 막아, 배포가 한 번도 성공하지 못했으면 반드시 실행 실패로 끝낸다.
+      - name: fail if deploy never succeeded
+        if: steps.deploy.outcome != 'success' && steps.deploy_retry_1.outcome != 'success' && steps.deploy_retry_2.outcome != 'success'
+        run: |
+          echo "GitHub Pages 배포가 모두 실패했다 — 라이브 피드는 직전 배포본 그대로다"
+          exit 1
