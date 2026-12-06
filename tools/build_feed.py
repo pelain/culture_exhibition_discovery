@@ -405,6 +405,49 @@ def nmk_fee(text: str) -> tuple[str, str]:
     return "", ""
 
 
+_MD = r"(?:(\d{4})\s*[.년-]\s*)?(\d{1,2})\s*[.월-]\s*(\d{1,2})"
+
+
+def stop_period(s: str, year: int) -> tuple[dt.date, dt.date] | None:
+    """'2026. 5. 19.(화) ~ 8. 9.(일)' → (2026-05-19, 2026-08-09). 연도가 빠지면 앞 날짜(없으면 year)를 따르고, 끝이 앞서면 다음 해로 본다."""
+    parts = re.split(r"\s*[~∼]\s*", s.strip(), maxsplit=1)
+    a = re.search(_MD, parts[0])
+    b = re.search(_MD, parts[1]) if len(parts) > 1 else a
+    if not a or not b:
+        return None
+    try:
+        start = dt.date(int(a.group(1) or year), int(a.group(2)), int(a.group(3)))
+        end = dt.date(int(b.group(1) or start.year), int(b.group(2)), int(b.group(3)))
+        if end < start and not b.group(1):
+            end = end.replace(year=end.year + 1)
+    except ValueError:
+        return None
+    return (start, end) if end >= start else None
+
+
+def nmk_stops(detail: str, year: int) -> list[dict]:
+    """순회전 안내 글의 장소별 단락을 읽는다.
+
+    '◎ 장 소 : 진천종박물관 ◎ 기 간 : 2026. 5. 19.(화) ~ 8. 9.(일) ◎ 전시품 : 백자 … 등 5건 5점' 이 장소마다 되풀이된다.
+    단락 앞의 '④ 시대를 담다, 농경문 청동기 >' 같은 소제목도 출품 단서로 함께 둔다.
+    돌려주는 값: [{"venue", "start", "end", "heading", "items"}] (장소가 둘 이상일 때만, 아니면 빈 목록)
+    """
+    chunks = re.split(r"(?=◎\s*장\s*소\s*[:：])", detail)
+    stops = []
+    for prev, chunk in zip(chunks, chunks[1:]):
+        def field(label: str) -> str:
+            m = re.search(r"◎\s*" + r"\s*".join(label) + r"\s*[:：]\s*(.*?)\s*(?=◎|$)", chunk, flags=re.S)
+            return m.group(1).strip() if m else ""
+        venue = field("장소")
+        period = stop_period(field("기간"), year)
+        if not venue or not period:
+            continue
+        head = re.search(r"[①-⑳]\s*([^①-⑳◎]*?)\s*>?\s*$", prev)
+        stops.append({"venue": re.sub(r"\s+", " ", venue), "start": period[0], "end": period[1],
+                      "heading": head.group(1).strip() if head else "", "items": field("전시품")})
+    return stops if len(stops) >= 2 else []
+
+
 def nmk_exhibitions(f: Fetcher, today: dt.date) -> list[dict]:
     result = []
     for url in NMK_LISTS:
@@ -427,6 +470,7 @@ def nmk_exhibitions(f: Fetcher, today: dt.date) -> list[dict]:
                 "fee": fee, "feeText": fee_text, "image": NMK + html.unescape(img.group(1)) if img else "", "url": view,
                 "homepage": NMK, "address": "서울특별시 용산구 서빙고로 137", "lat": 0.0, "lon": 0.0,
                 "kindLabel": next((x for x in labels if x in ("특별전", "테마전")), ""), "text": detail[:6000],
+                "stops": nmk_stops(detail, period[0].year),
             })
     log(f"국립중앙박물관: 전시 {len(result)}건")
     return result
@@ -717,7 +761,7 @@ def tag_treasures(text: str, title: str, catalog_names: dict[str, tuple[str, str
     plain = f"{title} {text}"
     # '보물'은 비유로 흔히 쓰여서(보물찾기, 우리 동네 보물) 지정 표현일 때만 센다.
     national = re.search(r"국보(?!급)", plain)
-    treasure = re.search(r"보물\s*(?:제\s*)?\d+\s*호|보물\s*[\[「<‘']|보물로 지정|보물 지정|국가지정\s*보물|보물\s*\d+\s*[건점]", plain)
+    treasure = re.search(r"[(（]\s*보물\s*[)）]|보물\s*(?:제\s*)?\d+\s*호|보물\s*[\[「<‘']|보물로 지정|보물 지정|국가지정\s*보물|보물\s*\d+\s*[건점]", plain)
     if national or treasure:
         return [], "mention"
     return [], ""
@@ -806,6 +850,18 @@ def build(args: argparse.Namespace) -> tuple[dict, dict, dict]:
         by_name[key] = vid
         return vid
 
+    # 지오코더가 못 찾는 전시장(순회전 장소 등)의 주소·좌표. curated.json 'venues' 에 사람이 넣는다.
+    fixed_venues = {norm(k): v for k, v in curated.get("venues", {}).items() if not k.startswith("_")}
+
+    def venue_fix(name: str) -> dict:
+        v = fixed_venues.get(norm(name), {})
+        return {"address": v.get("address", ""), "lat": float(v.get("lat", 0.0)), "lon": float(v.get("lon", 0.0))}
+
+    # 장소별 기간을 읽은 국중박 순회전은 그 안내가 기준이다. 문화포털 등에 같은 제목으로 올라온 것은
+    # 전체 순회 기간을 한 장소에 붙여 둔 경우가 있어(예: 진천종박물관 5.19~11.29) 싣지 않는다.
+    toured = {norm(e["title"])[:24] for e in raw if e.get("stops")}
+    raw = [e for e in raw if e.get("stops") or e["source"] in ("국립중앙박물관", "직접 입력") or norm(e["title"])[:24] not in toured]
+
     overrides = curated.get("override", {})
     exhibitions: list[dict] = []
     seen: set[tuple[str, str]] = set()
@@ -818,8 +874,15 @@ def build(args: argparse.Namespace) -> tuple[dict, dict, dict]:
         outside = e["source"] == "국립중앙박물관" and e["place"] and not re.search(
             r"국립중앙박물관|상설전시|특별전시실|기획전시실|기증|서화실|\d층", e["place"])
         targets = [e]
-        if outside:
-            names = [n.strip() for n in re.split(r"[,、]", re.sub(r"\s*등\s*\d*\s*개.*$", "", e["place"])) if "박물관" in n or "미술관" in n]
+        if outside and e.get("stops"):
+            # 안내 글에 장소별 단락이 있으면 그 장소의 기간과 출품만 쓴다 (전체 순회 기간·전체 출품을 붙이지 않는다).
+            # id 는 단락 순서(예전 '장소' 목록 순서와 같다)를 따른다: 도장 열쇠 e:{id} 가 바뀌지 않게.
+            targets = [{**e, "id": f"{e['id']}-{i}", "venue": s["venue"], "place": "", "homepage": "",
+                        "start": s["start"], "end": s["end"], "text": s["items"], "stopHeading": s["heading"], "touring": True,
+                        **venue_fix(s["venue"])}
+                       for i, s in enumerate(e["stops"]) if s["end"] >= today - dt.timedelta(days=KEEP_ENDED_DAYS)]
+        elif outside:
+            names = [n.strip() for n in re.split(r"[,、]", re.sub(r"\s*등\s*\d*\s*개.*$", "", e["place"])) if re.search(r"박물관|미술관|전시관|기념관", n)]
             targets = [{**e, "id": f"{e['id']}-{i}", "venue": n, "place": "", "address": "", "homepage": "", "lat": 0.0, "lon": 0.0, "touring": True}
                        for i, n in enumerate(names)] or [e]
         for t in targets:
@@ -831,7 +894,8 @@ def build(args: argparse.Namespace) -> tuple[dict, dict, dict]:
             if dedupe in seen:
                 continue
             seen.add(dedupe)
-            treasures, grade = tag_treasures(t["text"], t["title"], catalog_names)
+            # 순회전 장소별 단락은 그 단락의 소제목만 제목 대신 본다 (전체 제목의 '국보순회전'이 모든 장소에 붙지 않게).
+            treasures, grade = tag_treasures(t["text"], t.get("stopHeading", t["title"]), catalog_names)
             if o.get("treasures"):
                 treasures, grade = o["treasures"], "confirmed"
             days = (t["end"] - t["start"]).days + 1
