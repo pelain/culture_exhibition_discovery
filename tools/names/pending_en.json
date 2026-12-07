@@ -1,5 +1,193 @@
 {
- "feedGeneratedAt": "2026-12-07T09:10:38+09:00",
- "count": 0,
- "items": []
+ "feedGeneratedAt": "2026-12-08T07:27:46+09:00",
+ "count": 10,
+ "items": [
+  {
+   "ko": "2027 선릉아트홀 제9회 전통예술 기획공연 [불휘기픈소리]",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "keb744ebe87",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "서울",
+    "gugun": "강남구",
+    "programKind": "공연",
+    "place": "선릉아트홀",
+    "placeEn": "Seolleung Art Hall",
+    "period": "2027-01-07 ~ 2027-02-28"
+   }
+  },
+  {
+   "ko": "[거제] 2026년 송년음악회: 세향국악오케스트라&김덕수",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "ka5ee388b25",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "경남",
+    "gugun": "거제시",
+    "programKind": "공연",
+    "place": "거제문화예술회관 대극장",
+    "placeEn": "Geoje Arts Center Daegeukjang",
+    "period": "2026-12-19 ~ 2026-12-19"
+   }
+  },
+  {
+   "ko": "[대전] 고애니 철가야금 독주회: 철향",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k9fd2ca1f26",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "대전",
+    "gugun": "서구",
+    "programKind": "공연",
+    "place": "대전시립연정국악원 작은마당",
+    "placeEn": "Daejeon Yeonjeong Gugak Center, Small Stage",
+    "period": "2026-12-20 ~ 2026-12-20"
+   }
+  },
+  {
+   "ko": "[원주] SF탈춤극, 우주인최씨",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k3651070575",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "강원",
+    "gugun": "원주시",
+    "programKind": "공연",
+    "place": "원주중앙청소년문화의집",
+    "period": "2026-12-11 ~ 2026-12-12"
+   }
+  },
+  {
+   "ko": "고제 거문고산조 연구회 창단연주회",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k498730c66c",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "서울",
+    "gugun": "서초구",
+    "programKind": "공연",
+    "place": "국립국악원 우면당",
+    "placeEn": "National Gugak Center, Umyeondang Hall",
+    "period": "2026-12-15 ~ 2026-12-15"
+   }
+  },
+  {
+   "ko": "대전시립연정국악단 제201회 정기공연: 송년음악회",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "kd536dbf05e",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "대전",
+    "gugun": "서구",
+    "programKind": "공연",
+    "place": "대전시립연정국악원 큰마당",
+    "placeEn": "Daejeon Municipal Yeonjeong Gugak Center Keunmadang",
+    "period": "2026-12-18 ~ 2026-12-18"
+   }
+  },
+  {
+   "ko": "전남광주통합특별시립국악단 토요가무악희 시즌4, 그린국악: 눈사람, 여운에 녹다",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k40268e2cef",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "전남광주",
+    "gugun": "무안군",
+    "programKind": "공연",
+    "place": "남도소리울림터",
+    "placeEn": "Namdo Sori Ullimteo Hall",
+    "period": "2026-12-19 ~ 2026-12-19"
+   }
+  },
+  {
+   "ko": "제3회 달문가야금연주단 정기연주회, 열 두 줄에 실어 나빌레라; 사계四季, 장단의 흐름",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "kd112c51b60",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "서울",
+    "gugun": "서초구",
+    "programKind": "공연",
+    "place": "국립국악원 우면당",
+    "placeEn": "National Gugak Center, Umyeondang Hall",
+    "period": "2026-12-29 ~ 2026-12-29"
+   }
+  },
+  {
+   "ko": "제3회 중고제 심상건 가야금산조 보존회 정기연주회",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k1ccfed5a72",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "서울",
+    "gugun": "서초구",
+    "programKind": "공연",
+    "place": "국립국악원 풍류사랑방",
+    "placeEn": "National Gugak Center, Pungnyu Sarangbang",
+    "period": "2026-12-13 ~ 2026-12-13"
+   }
+  },
+  {
+   "ko": "원주중앙청소년문화의집",
+   "kind": "venue",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k3651070575",
+     "field": "placeEn"
+    }
+   ],
+   "context": {
+    "sido": "강원",
+    "gugun": "원주시",
+    "programKind": "공연",
+    "program": "[원주] SF탈춤극, 우주인최씨"
+   }
+  }
+ ]
 }
