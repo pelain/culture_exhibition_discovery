@@ -1,25 +1,5 @@
 {
  "feedGeneratedAt": "2026-12-09T07:30:03+09:00",
- "count": 1,
- "items": [
-  {
-   "ko": "[장성] 전남광주통합특별시립국악단 창단 40주년 기획공연: 다시, 너머, 잇다",
-   "kind": "title",
-   "where": [
-    {
-     "file": "programs.json",
-     "id": "k87721beae0",
-     "field": "titleEn"
-    }
-   ],
-   "context": {
-    "sido": "전남광주",
-    "gugun": "장성군",
-    "programKind": "공연",
-    "place": "장성문화예술회관 대공연장",
-    "placeEn": "Jangseong Arts Center Daegongyeonjang",
-    "period": "2026-12-23 ~ 2026-12-23"
-   }
-  }
- ]
+ "count": 0,
+ "items": []
 }
