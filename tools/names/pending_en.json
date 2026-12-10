@@ -1,5 +1,111 @@
 {
- "feedGeneratedAt": "2026-12-10T16:40:42+09:00",
- "count": 0,
- "items": []
+ "feedGeneratedAt": "2026-12-11T07:28:53+09:00",
+ "count": 6,
+ "items": [
+  {
+   "ko": "[수원] 이자람 판소리: 눈, 눈, 눈",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k1cdf162ba9",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "경기",
+    "gugun": "수원시",
+    "programKind": "공연",
+    "place": "경기아트센터",
+    "placeEn": "Gyeonggi Art Center",
+    "period": "2026-12-12 ~ 2026-12-13"
+   }
+  },
+  {
+   "ko": "[인천] 유태평양X한웅원밴드 : 그루브 in 판소리",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "kc67ca27379",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "인천",
+    "gugun": "남동구",
+    "programKind": "공연",
+    "place": "남동소래아트홀",
+    "period": "2026-12-12 ~ 2026-12-12"
+   }
+  },
+  {
+   "ko": "브루클린 박물관 소장 고대 이집트 특별전 〈미라, 봉인된 신비〉",
+   "kind": "title",
+   "where": [
+    {
+     "file": "feed.json",
+     "id": "culture-412988",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "venue": "예술의전당 [서울] 서예박물관",
+    "sido": "서울",
+    "exhibitionKind": "기획전",
+    "period": "2026-12-11 ~ 2027-04-11"
+   }
+  },
+  {
+   "ko": "전남광주통합특별시립국악단 토요가무악희 <그린국악> 시즌 4 : 소리 한 자락, 흥 한마당",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k92670b0db1",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "전남광주",
+    "gugun": "무안군",
+    "programKind": "공연",
+    "place": "남도소리울림터",
+    "placeEn": "Namdo Sori Ullimteo Hall",
+    "period": "2026-12-12 ~ 2026-12-12"
+   }
+  },
+  {
+   "ko": "남동소래아트홀",
+   "kind": "venue",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "kc67ca27379",
+     "field": "placeEn"
+    }
+   ],
+   "context": {
+    "sido": "인천",
+    "gugun": "남동구",
+    "programKind": "공연",
+    "program": "[인천] 유태평양X한웅원밴드 : 그루브 in 판소리"
+   }
+  },
+  {
+   "ko": "예술의전당 [서울] 서예박물관",
+   "kind": "venue",
+   "where": [
+    {
+     "file": "feed.json",
+     "id": "vb9b12c87",
+     "field": "nameEn"
+    }
+   ],
+   "context": {
+    "sido": "서울",
+    "address": "서울특별시 서초구 남부순환로 2406 예술의전당"
+   }
+  }
+ ]
 }
