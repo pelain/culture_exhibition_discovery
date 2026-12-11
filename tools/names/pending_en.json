@@ -1,5 +1,43 @@
 {
- "feedGeneratedAt": "2026-12-11T18:10:42+09:00",
- "count": 0,
- "items": []
+ "feedGeneratedAt": "2026-12-12T07:30:19+09:00",
+ "count": 2,
+ "items": [
+  {
+   "ko": "두 충무공 이야기",
+   "kind": "title",
+   "where": [
+    {
+     "file": "feed.json",
+     "id": "culture-413102",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "venue": "국립진주박물관",
+    "venueEn": "Jinju National Museum",
+    "sido": "경남",
+    "exhibitionKind": "기획전",
+    "period": "2026-12-08 ~ 2027-02-21"
+   }
+  },
+  {
+   "ko": "우수의 컨템포러리 연희 시리즈 2 - #우린 결국 잠에 들겠지",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k6cc817b0a4",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "서울",
+    "gugun": "서초구",
+    "programKind": "공연",
+    "place": "두리춤터 Black Box",
+    "placeEn": "Durichumteo Black Box",
+    "period": "2026-12-19 ~ 2026-12-20"
+   }
+  }
+ ]
 }
