@@ -1,5 +1,152 @@
 {
- "feedGeneratedAt": "2026-12-14T16:47:00+09:00",
- "count": 0,
- "items": []
+ "feedGeneratedAt": "2026-12-15T07:30:08+09:00",
+ "count": 8,
+ "items": [
+  {
+   "ko": "[부평] 파리아리랑 그리고 그 뒤",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k2a7a4ed247",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "인천",
+    "gugun": "부평구",
+    "programKind": "공연",
+    "place": "부평문화사랑방",
+    "period": "2026-12-04 ~ 2026-12-17"
+   }
+  },
+  {
+   "ko": "[안동] 인생탈춤: 존재의 경계에서",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k53f0213ab4",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "경북",
+    "gugun": "안동시",
+    "programKind": "공연",
+    "place": "소천권태호 음악관 강당",
+    "period": "2026-12-16 ~ 2026-12-16"
+   }
+  },
+  {
+   "ko": "국립국악관현악단 <2027 신년 음악회>",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k451923db98",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "서울",
+    "gugun": "중구",
+    "programKind": "공연",
+    "place": "국립극장 해오름극장",
+    "placeEn": "National Theater of Korea, Haeoreum Theater",
+    "period": "2027-01-08 ~ 2027-01-08"
+   }
+  },
+  {
+   "ko": "김상아 가야금 독주회: Scène",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k29db5c27e0",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "서울",
+    "gugun": "종로구",
+    "programKind": "공연",
+    "place": "서울돈화문국악당",
+    "placeEn": "Seoul Donhwamun Traditional Theater",
+    "period": "2026-12-23 ~ 2026-12-23"
+   }
+  },
+  {
+   "ko": "이수흔 거문고 독주회: 유영 (遊泳)",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "kdbf004b49e",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "서울",
+    "gugun": "서초구",
+    "programKind": "공연",
+    "place": "국립국악원 풍류사랑방",
+    "placeEn": "National Gugak Center, Pungnyu Sarangbang",
+    "period": "2026-12-20 ~ 2026-12-20"
+   }
+  },
+  {
+   "ko": "제11회 조보연 가야금 독주회: 성음",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k6a5397fa52",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "서울",
+    "gugun": "서초구",
+    "programKind": "공연",
+    "place": "국립국악원 풍류사랑방",
+    "placeEn": "National Gugak Center, Pungnyu Sarangbang",
+    "period": "2026-12-22 ~ 2026-12-22"
+   }
+  },
+  {
+   "ko": "부평문화사랑방",
+   "kind": "venue",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k2a7a4ed247",
+     "field": "placeEn"
+    }
+   ],
+   "context": {
+    "sido": "인천",
+    "gugun": "부평구",
+    "programKind": "공연",
+    "program": "[부평] 파리아리랑 그리고 그 뒤"
+   }
+  },
+  {
+   "ko": "소천권태호 음악관 강당",
+   "kind": "venue",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "k53f0213ab4",
+     "field": "placeEn"
+    }
+   ],
+   "context": {
+    "sido": "경북",
+    "gugun": "안동시",
+    "programKind": "공연",
+    "program": "[안동] 인생탈춤: 존재의 경계에서"
+   }
+  }
+ ]
 }
