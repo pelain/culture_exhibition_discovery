@@ -1,5 +1,59 @@
 {
- "feedGeneratedAt": "2026-12-15T07:30:08+09:00",
- "count": 0,
- "items": []
+ "feedGeneratedAt": "2026-12-15T22:59:42+09:00",
+ "count": 3,
+ "items": [
+  {
+   "ko": "[인천] 도리 사물놀이",
+   "kind": "title",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "ke68fa28595",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "sido": "인천",
+    "gugun": "연수구",
+    "programKind": "공연",
+    "place": "트라이보울 공연장 (2층)",
+    "period": "2026-12-19 ~ 2026-12-19"
+   }
+  },
+  {
+   "ko": "《함께해, 양! -멀고도 가까운 양 이야기-》",
+   "kind": "title",
+   "where": [
+    {
+     "file": "feed.json",
+     "id": "culture-413650",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "venue": "국립민속박물관",
+    "venueEn": "National Folk Museum of Korea",
+    "sido": "서울",
+    "exhibitionKind": "기획전",
+    "period": "2026-12-08 ~ 2027-03-01"
+   }
+  },
+  {
+   "ko": "트라이보울 공연장 (2층)",
+   "kind": "venue",
+   "where": [
+    {
+     "file": "programs.json",
+     "id": "ke68fa28595",
+     "field": "placeEn"
+    }
+   ],
+   "context": {
+    "sido": "인천",
+    "gugun": "연수구",
+    "programKind": "공연",
+    "program": "[인천] 도리 사물놀이"
+   }
+  }
+ ]
 }
