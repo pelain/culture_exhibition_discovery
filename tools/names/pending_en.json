@@ -1,25 +1,5 @@
 {
  "feedGeneratedAt": "2026-12-23T07:29:32+09:00",
- "count": 1,
- "items": [
-  {
-   "ko": "강북문화재단 신년음악회: 한빛예술단 x 김덕수패 사물놀이",
-   "kind": "title",
-   "where": [
-    {
-     "file": "programs.json",
-     "id": "k3ba4cb59fd",
-     "field": "titleEn"
-    }
-   ],
-   "context": {
-    "sido": "서울",
-    "gugun": "강북구",
-    "programKind": "공연",
-    "place": "강북문화예술회관",
-    "placeEn": "Gangbuk Arts Center",
-    "period": "2027-01-15 ~ 2027-01-15"
-   }
-  }
- ]
+ "count": 0,
+ "items": []
 }
