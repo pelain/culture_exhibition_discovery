@@ -1,5 +1,24 @@
 {
- "feedGeneratedAt": "2026-12-30T08:29:49+09:00",
- "count": 0,
- "items": []
+ "feedGeneratedAt": "2026-12-31T07:30:47+09:00",
+ "count": 1,
+ "items": [
+  {
+   "ko": "2026년 양구지역 역사·문화자료 아카이빙 사업 결과전 「그때의 양구, 오늘의 당신에게」",
+   "kind": "title",
+   "where": [
+    {
+     "file": "feed.json",
+     "id": "culture-415359",
+     "field": "titleEn"
+    }
+   ],
+   "context": {
+    "venue": "양구근현대사박물관",
+    "venueEn": "Yanggu Museum of Modern History",
+    "sido": "강원",
+    "exhibitionKind": "기획전",
+    "period": "2026-12-22 ~ 2027-02-28"
+   }
+  }
+ ]
 }
